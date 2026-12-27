@@ -1,17 +1,20 @@
 import { Project, SkillCategory, ExperienceItem, EducationItem } from '../types/portfolio';
 
+export const RESUME_PDF_PATH = '/assets/resume/Gautam_Vaja_Resume.pdf';
+export const RESUME_DOWNLOAD_NAME = 'Gautam_Vaja_Resume.pdf';
+
 export const PERSONAL_INFO = {
   name: 'Gautam Vaja',
   firstName: 'Gautam',
   brandName: 'GAUTAM',
   titles: [
     'Flutter Developer',
+    'Android & Cross-Platform Mobile Apps',
     'Mobile Application Engineer',
-    'Software Developer',
   ],
   headline: 'Building Responsive, High-Performance Mobile Experiences from Concept to Deployment.',
   summary:
-    'Flutter Developer and BCA graduate with hands-on experience building responsive, cross-platform mobile applications from concept to deployment. Hands-on internship experience at Derived Web Technologies Pvt. Ltd. building production features with RESTful APIs, Firebase, and SQLite, alongside four independent projects spanning AI integration, real-time data, and full-stack app architecture. Foundational knowledge of iOS development, including running and testing Flutter apps on the iOS Simulator using Xcode and adapting UI with Cupertino widgets. Strong foundation in OOP, data structures, and clean, maintainable code, with a track record of shipping polished, production-ready mobile products end to end.',
+    'Flutter Developer and BCA graduate with 4 months of internship experience at Derived Web Technologies, building cross-platform mobile features with Flutter, Dart, REST APIs, Firebase and SQLite. Contributed to a live GPS tracking app (PilonMagic) with English/French support and built 4 personal apps covering AI (Gemini API), real-time Firebase data and offline-first design. Solid foundation in OOP, data structures and clean code; currently pursuing MCA and seeking a Flutter Developer role.',
   location: 'Ahmedabad, Gujarat',
   phone: '+91 8320000411',
   status: 'Open to full-time roles & high-impact projects',
@@ -51,7 +54,7 @@ export const HERO_METRICS: HeroMetric[] = [
     accentColor: '#7c3aed',
   },
   {
-    value: '3',
+    value: '4',
     suffix: ' mo',
     label: 'Flutter internship at Derived Web Technologies',
     accentColor: '#059669',
@@ -128,9 +131,10 @@ export const PROJECTS: Project[] = [
       'Full bilingual localization (English / French)',
       'GitLab collaborative version control and sprint deliverables',
     ],
-    githubUrl: 'https://github.com/Gautam-Vaja/PilonMagic',
+    githubUrl: '',
     demoUrl: '#demo-pilonmagic',
     visualType: 'pilonmagic',
+    frameType: 'phone',
   },
   {
     id: 'ai-assistant',
@@ -154,13 +158,81 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/Gautam-Vaja/Chat_App',
     demoUrl: '#demo-ai-assistant',
     visualType: 'ai-assistant',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Home',
+        src: '/assets/screenshots/chat_app/HomeScreen.png',
+        caption: 'Gemini mascot welcome & quick-start prompt bar',
+      },
+      {
+        label: 'AI Chat',
+        src: '/assets/screenshots/chat_app/ChatScreen.png',
+        caption: 'Streaming Gemini dialogue persisted locally in SQLite',
+      },
+      {
+        label: 'History',
+        src: '/assets/screenshots/chat_app/HistoryScreen.png',
+        caption: 'Searchable SQLite chat session archive',
+      },
+      {
+        label: 'Settings',
+        src: '/assets/screenshots/chat_app/ProfileScreen.png',
+        caption: 'Chat metrics, theme toggle & Gemini Flash config',
+      },
+    ],
+  },
+  {
+    id: 'docuvault',
+    title: 'DocuVault (Document Management App)',
+    subtitle: 'Document Scanner & Offline Vault',
+    category: 'mobile',
+    badge: 'Flutter + SQLite Vault',
+    accentColor: '#4F46E5',
+    description:
+      'Document capture, editing, and storage app featuring camera scanning, gallery upload, crop/rotate/grayscale enhancement, favorites, and SQLite vault indexing.',
+    longDescription:
+      'Built a cross-platform Flutter document management and scanner app backed by SQLite and Provider state management. Supports camera capture, gallery upload, filter enhancement, search across stored files, starred favorites, vault storage telemetry, and privacy preferences.',
+    technologies: ['Flutter', 'Dart', 'SQLite', 'Provider', 'GoRouter', 'Document Scanner'],
+    features: [
+      'Camera document capture, crop, rotate & grayscale enhancement pipeline',
+      'Local SQLite relational database with live vault size metrics',
+      'Instant filtering by file type (All, Images, Favorites) & keyword search',
+      'Biometric lock preference & configurable 300 DPI scan quality settings',
+    ],
+    githubUrl: 'https://github.com/Gautam-Vaja/Document_Management_App',
+    demoUrl: '#demo-docuvault',
+    visualType: 'docuvault',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Home',
+        src: '/assets/screenshots/docuvault/HomeScreen.png',
+        caption: 'Scan Document, Upload File & Recent Documents dashboard',
+      },
+      {
+        label: 'Documents',
+        src: '/assets/screenshots/docuvault/DocumentScreen.png',
+        caption: 'Filterable SQLite document library & vault storage bar',
+      },
+      {
+        label: 'Favorites',
+        src: '/assets/screenshots/docuvault/FavoriteScreen.png',
+        caption: 'Starred documents with instant search filter',
+      },
+      {
+        label: 'Settings',
+        src: '/assets/screenshots/docuvault/SettingScreen.png',
+        caption: 'Biometric lock, encryption & scan DPI controls',
+      },
+    ],
   },
   {
     id: 'weather-app',
     title: 'Weather App',
     subtitle: 'Real-Time Meteorological Monitor',
     category: 'mobile',
-    badge: 'Flutter + OpenWeather',
+    badge: 'Flutter + Open-Meteo',
     accentColor: '#38BDF8',
     description:
       'Real-time weather monitoring app with GPS positioning, interactive map coordinates, detailed atmospheric metrics, and 7-day extended forecasts.',
@@ -168,15 +240,33 @@ export const PROJECTS: Project[] = [
       'Developed a real-time weather monitoring application utilizing GPS positioning and interactive map coordinates. Parsed detailed REST API payloads to display temperature, air quality, humidity, wind velocity, UV index, and 7-day extended forecasts with dynamic visual condition states.',
     technologies: ['Flutter', 'Dart', 'OpenWeather API', 'Geolocation', 'REST API', 'JSON Serialization'],
     features: [
-      'Accurate real-time meteorological metrics via OpenWeather API',
-      'Automatic geolocation detection through device GPS coordinates',
-      '7-day extended forecast curves and hourly weather projections',
-      'Comprehensive atmospheric metrics: UV index, air quality, humidity, and wind speed',
-      'Responsive, adaptive weather card layouts with theme synchronization',
+      'Accurate real-time meteorological metrics & AQI tracking via REST APIs',
+      'Interactive map location selector with OpenStreetMap & geolocation',
+      '7-day extended forecast with condition art & precipitation chances',
+      'Comprehensive atmospheric cards: UV index, humidity, wind speed & pressure',
+      'Adaptive dark/light theme & unit preferences',
     ],
     githubUrl: 'https://github.com/Gautam-Vaja/Weather_App',
     demoUrl: '#demo-weather',
     visualType: 'weather',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Today',
+        src: '/assets/screenshots/weather_app/HomeScreen.png',
+        caption: 'Glassmorphic current temperature & atmospheric metric grid',
+      },
+      {
+        label: '7-Day',
+        src: '/assets/screenshots/weather_app/CalendarScreen.png',
+        caption: 'Extended 7-day condition & high/low forecast view',
+      },
+      {
+        label: 'Settings',
+        src: '/assets/screenshots/weather_app/ProfileScreen.png',
+        caption: 'Dynamic backgrounds, theme & meteorological units',
+      },
+    ],
   },
   {
     id: 'mini-social',
@@ -195,57 +285,155 @@ export const PROJECTS: Project[] = [
       'Real-time community feed subscriptions with Cloud Firestore',
       'High-resolution image uploads hosted on Firebase Cloud Storage',
       'Interactive follower ecosystem, live post likes, and nested comment threads',
-      'Cross-platform responsive design with native iOS and Android performance',
+      'Cross-platform responsive design with Material 3 adaptive themes',
     ],
     githubUrl: 'https://github.com/Gautam-Vaja/Mini_Social_Media_Application',
     demoUrl: '#demo-social',
     visualType: 'mini-social',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Feed',
+        src: '/assets/screenshots/mini_social/HomeScreen.png',
+        caption: 'Social post feed with likes, tags & bookmarking',
+      },
+      {
+        label: 'Explore',
+        src: '/assets/screenshots/mini_social/SearchScreen.png',
+        caption: 'Account search & community media discovery grid',
+      },
+      {
+        label: 'Messages',
+        src: '/assets/screenshots/mini_social/ChatScreen.png',
+        caption: 'Direct chat inbox with active presence status',
+      },
+      {
+        label: 'Log In',
+        src: '/assets/screenshots/mini_social/LoginScreen.png',
+        caption: 'Firebase Authentication email/password sign-in flow',
+      },
+    ],
   },
   {
     id: 'expense-tracker',
     title: 'Expense Tracker App',
     subtitle: 'Personal Finance & Budget Analytics',
     category: 'mobile',
-    badge: 'Flutter Finance App',
-    accentColor: '#C6FF5E',
+    badge: 'Flutter + SQLite Charts',
+    accentColor: '#059669',
     description:
-      'Personal finance tracker allowing users to log, categorize, and filter transactions with integrated analytics charts and budget visualizers.',
+      'Personal finance tracker allowing users to log, categorize, and filter transactions with fl_chart analytics graphs and savings goal trackers.',
     longDescription:
-      'Created a personal finance tracker allowing users to log, categorize, and filter transactions. Integrated financial analytics widgets and interactive charts to help users visualize spending habits and budget allocations with local data persistence.',
-    technologies: ['Flutter', 'Dart', 'Local Storage', 'UI Charts', 'Data Filtering', 'State Management'],
+      'Created a personal finance tracker allowing users to log, categorize, and filter transactions. Integrated financial analytics widgets and fl_chart graphs alongside savings milestone trackers and local SQLite persistence.',
+    technologies: ['Flutter', 'Dart', 'SQLite', 'fl_chart', 'Data Filtering', 'GoRouter'],
     features: [
-      'Fast expense and income entry with visual category tags',
-      'Interactive visual charts breaking down monthly budget distributions',
-      'Multi-parameter filtering (by date, category, and expenditure volume)',
-      'Local offline storage ensuring zero data loss and instant boot times',
-      'Comprehensive financial summary calculating balances and savings goals',
+      'Fast expense and income entry with custom category icons',
+      'Interactive 3-month comparison bar & spending trend charts via fl_chart',
+      'Savings goals tracker with deadline countdown & funded progress bars',
+      'Searchable transaction history filtered by All, Income, or Outcome',
+      'Local offline SQLite persistence ensuring zero data loss',
     ],
     githubUrl: 'https://github.com/Gautam-Vaja/Expenses_Tracker_App',
     demoUrl: '#demo-expense',
     visualType: 'expense',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Overview',
+        src: '/assets/screenshots/expenses_tracker/HomeScreen.png',
+        caption: 'Balance summary card & recent transaction feed',
+      },
+      {
+        label: 'Analytics',
+        src: '/assets/screenshots/expenses_tracker/AnalyticsScreen.png',
+        caption: '3-month income vs expense charts built with fl_chart',
+      },
+      {
+        label: 'Goals',
+        src: '/assets/screenshots/expenses_tracker/GoalsScreen.png',
+        caption: 'Savings target cards & progress sliders',
+      },
+      {
+        label: 'History',
+        src: '/assets/screenshots/expenses_tracker/TransactionHistoryScreen.png',
+        caption: 'Filterable transaction audit ledger',
+      },
+    ],
   },
   {
-    id: 'smart-attendance',
-    title: 'Smart Attendance System',
-    subtitle: 'Offline-First Attendance Verification',
+    id: 'smart-queue',
+    title: 'Smart Queue Management System',
+    subtitle: 'Real-Time Token Booking & Admin Console',
     category: 'mobile',
-    badge: 'Flutter + SQLite',
-    accentColor: '#FBBF24',
+    badge: 'Flutter + Socket.io',
+    accentColor: '#2563EB',
     description:
-      'Offline-first mobile attendance management system with local SQLite database, instant status verification, and exportable attendance reports.',
+      'Cross-platform digital token booking and live queue monitoring app with QR code check-in, Socket.io real-time updates, and Admin analytics dashboard.',
     longDescription:
-      'An offline-capable mobile attendance verification application built with Flutter and SQLite. Designed for environments with low or unreliable internet connectivity, enabling swift attendance marking, student/employee roster organization, and historical attendance summary generation.',
-    technologies: ['Flutter', 'Dart', 'SQLite', 'sqflite', 'Offline-First', 'Data Persistence'],
+      'Built an end-to-end digital queue and token management platform in Flutter & GetX paired with a Node.js Socket.io backend. Supports hospital/bank/government directory lookup, live QR check-in tokens, push notifications, and an interactive fl_chart Admin analytics console.',
+    technologies: ['Flutter', 'Dart', 'GetX', 'Dio', 'Socket.io', 'QR Scanner', 'fl_chart'],
     features: [
-      'Reliable offline-first persistence using local SQLite (sqflite)',
-      'Rapid attendance status marking (Present, Absent, Late) with visual counters',
-      'Comprehensive attendance summary reports and historical audit logs',
-      'Student and employee roster organization with search and filtering',
-      'Zero-latency performance designed for continuous field operation',
+      'Real-time queue position ring & estimated wait countdown alerts',
+      'Reception check-in QR code generation & scanner verification',
+      'Category filtering across hospitals, banks, clinics & offices',
+      'Role-based Admin dashboard with hourly booking curve analytics',
     ],
-    githubUrl: 'https://github.com/Gautam-Vaja/Smart_Attendance_System',
-    demoUrl: '#demo-attendance',
-    visualType: 'attendance',
+    githubUrl: 'https://github.com/Gautam-Vaja/smart_queue_management_system',
+    demoUrl: '#demo-smart-queue',
+    visualType: 'smart-queue',
+    frameType: 'phone',
+    screenshots: [
+      {
+        label: 'Nearby',
+        src: '/assets/screenshots/smart_queue/UserHomeScreen.png',
+        caption: 'Active token banner & nearby service wait times',
+      },
+      {
+        label: 'QR Token',
+        src: '/assets/screenshots/smart_queue/MyTokenScreen.png',
+        caption: 'Live queue token progress ring & reception QR code',
+      },
+      {
+        label: 'Admin',
+        src: '/assets/screenshots/smart_queue/AdminDashboardScreen.png',
+        caption: 'Admin metrics grid & hourly booking trend chart',
+      },
+    ],
+  },
+  {
+    id: 'litequerytool',
+    title: 'LiteQueryTool',
+    subtitle: 'Java Swing & JDBC SQL Desktop Client',
+    category: 'desktop',
+    badge: 'Java + JDBC',
+    accentColor: '#0284C7',
+    description:
+      'Lightweight Java Swing and JDBC desktop utility for authenticated database access, multi-row SQL query execution, and structured JTable inspection.',
+    longDescription:
+      'Developed a lightweight Java Swing and JDBC desktop database client providing user login, password recovery, sequential multi-line SQL query inputs, and instant JTable result inspection for relational databases.',
+    technologies: ['Java', 'Swing', 'JDBC', 'MySQL', 'SQL', 'OOP'],
+    features: [
+      'Authenticated Login, Sign-In & Forgot Password workflows',
+      'Dynamic multi-line SQL input runner executing against JDBC',
+      'Live ResultSet metadata parsing into scrollable JTable grids',
+      'Clean split Input / Output Swing desktop interface',
+    ],
+    githubUrl: 'https://github.com/Gautam-Vaja/LiteQueryTool',
+    demoUrl: '#demo-litequery',
+    visualType: 'litequerytool',
+    frameType: 'desktop',
+    screenshots: [
+      {
+        label: 'SQL Studio',
+        src: '/assets/screenshots/litequerytool/HomeScreen.png',
+        caption: 'Split SQL query input panel & JDBC JTable output viewer',
+      },
+      {
+        label: 'Login',
+        src: '/assets/screenshots/litequerytool/LoginScreen.png',
+        caption: 'Swing database authentication frame',
+      },
+    ],
   },
 ];
 
@@ -257,6 +445,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Flutter', level: 'Core', highlight: true, description: 'Cross-platform mobile apps with responsive layouts & custom widgets' },
       { name: 'Dart', level: 'Core', highlight: true, description: 'Strong typing, async streams, and clean OOP architecture' },
       { name: 'GetX', level: 'Core', highlight: true, description: 'Reactive state management, dependency injection, and route handling' },
+      { name: 'Riverpod', level: 'Core', highlight: true, description: 'Compile-safe reactive state management and dependency providers' },
+      { name: 'Custom Widgets', level: 'Core', description: 'Reusable modular Flutter UI components across diverse screen sizes' },
       { name: 'Material Design', level: 'Core', description: 'Production-ready component design and mobile theme systems' },
       { name: 'Responsive Layouts', level: 'Core', description: 'Pixel-perfect mobile adaptation across phone and tablet aspect ratios' },
     ],
@@ -334,27 +524,120 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     company: 'Derived Web Technologies Pvt. Ltd.',
     role: 'Flutter Developer Intern',
-    duration: 'Jul 2026 – Oct 2026 (3-Month Internship)',
+    duration: 'Jun 2026 – Oct 2026 (4-Month Internship)',
     location: 'Ahmedabad, Gujarat',
     type: 'Internship',
     description:
-      'Engineered production features for client mobile applications using Flutter, Dart, RESTful APIs, Firebase, and SQLite with agile collaborative workflows.',
-    technologies: ['Flutter', 'Dart', 'REST APIs', 'Dio', 'HTTP', 'SQLite', 'Firebase Firestore', 'Git', 'GitHub', 'Flutter DevTools'],
+      'Engineered cross-platform mobile features with Flutter, Dart, RESTful APIs, Firebase Firestore, and SQLite alongside pull-request workflows and Flutter DevTools profiling.',
+    technologies: ['Flutter', 'Dart', 'GetX', 'REST APIs', 'Dio', 'HTTP', 'SQLite', 'Firebase Firestore', 'Git', 'GitHub', 'GitLab', 'Flutter DevTools'],
     achievements: [
-      'Engineered and optimized modular, cross-platform UI components using Flutter & Dart, ensuring seamless responsiveness across diverse mobile screen resolutions.',
-      'Integrated complex RESTful APIs via Dio & HTTP libraries with secure JSON serialization, improving asynchronous data handling and screen load speed.',
-      'Implemented local data caching and persistence utilizing SQLite & Firebase Firestore to provide uninterrupted offline application functionality.',
-      'Leveraged Git & GitHub for feature-branch workflows, collaborative PR reviews, bug fixes, and performance profiling with Flutter DevTools.',
+      'Built reusable, responsive Flutter UI components that adapt to different screen sizes and resolutions.',
+      'Integrated REST APIs using Dio and HTTP with JSON serialization, handling loading and error states for smoother screens.',
+      'Added offline support with local caching and persistence using SQLite and Firebase Firestore.',
+      'Worked in feature branches with Git/GitHub, took part in pull request reviews, fixed bugs and profiled performance with Flutter DevTools.',
     ],
     projectTitle: 'Live Project – PilonMagic (GPS Tracking App)',
     projectPeriod: 'Sep 2026 – Oct 2026',
     projectAchievements: [
-      'Built asset search, QR/VIN lookup and profile features by integrating REST APIs with Flutter, Dart and GetX state management.',
-      'Implemented ownership report PDF export and English/French localization for the production app.',
-      'Delivered Android bug fixes and updates, collaborating through GitLab version control.',
+      'Built asset search, QR/VIN lookup and profile features for a live GPS tracking app with Flutter, Dart, GetX and REST APIs.',
+      'Implemented ownership report PDF export and bilingual (English/French) localization for the live app.',
+      'Delivered Android bug fixes and updates, collaborating with the team through GitLab.',
     ],
   },
 ];
+
+export const RESUME_DATA = {
+  fullName: 'GAUTAM VAJA',
+  headline: 'Flutter Developer | Android & Cross-Platform Mobile Apps',
+  phone: '+91 8320000411',
+  email: 'gautamvaja403@gmail.com',
+  linkedinLabel: 'linkedin.com/in/gautam-vaja',
+  linkedinUrl: 'https://linkedin.com/in/gautam-vaja',
+  githubLabel: 'github.com/Gautam-Vaja',
+  githubUrl: 'https://github.com/Gautam-Vaja',
+  summary:
+    'Flutter Developer and BCA graduate with 4 months of internship experience at Derived Web Technologies, building cross-platform mobile features with Flutter, Dart, REST APIs, Firebase and SQLite. Contributed to a live GPS tracking app (PilonMagic) with English/French support and built 4 personal apps covering AI (Gemini API), real-time Firebase data and offline-first design. Solid foundation in OOP, data structures and clean code; currently pursuing MCA and seeking a Flutter Developer role.',
+  skillsRows: [
+    {
+      label: 'Mobile Development',
+      value: 'Flutter, Dart, State Management (GetX, Riverpod), Responsive UI, Custom Widgets, Material Design',
+    },
+    {
+      label: 'iOS Exposure',
+      value: 'Swift (fundamentals), Xcode, iOS Simulator testing of Flutter apps',
+    },
+    {
+      label: 'Programming Languages',
+      value: 'Dart, Java, Python, C, C++, JavaScript',
+    },
+    {
+      label: 'APIs & Networking',
+      value: 'REST APIs, Dio, HTTP Client, JSON Serialization, Postman API Testing',
+    },
+    {
+      label: 'Databases & Backend',
+      value: 'SQLite, sqflite, Firebase (Firestore, Authentication, Cloud Storage), MySQL',
+    },
+    {
+      label: 'Developer Tools',
+      value: 'Git, GitHub, GitLab, Android Studio, Xcode, VS Code, Flutter DevTools',
+    },
+    {
+      label: 'Core CS Concepts',
+      value: 'Object-Oriented Programming (OOP), Data Structures & Algorithms, DBMS, Operating Systems',
+    },
+  ],
+  keyProjects: [
+    {
+      name: 'Chat App (AI Assistant)',
+      stack: 'Flutter, Google Gemini API, SQLite, GoRouter',
+      githubUrl: 'https://github.com/Gautam-Vaja/Chat_App',
+      bullets: [
+        'Built a cross-platform AI chat assistant with real-time generative responses using the Google Gemini API.',
+        'Added offline-first chat history with SQLite, dark/light theme switching and GoRouter navigation.',
+      ],
+    },
+    {
+      name: 'Weather App',
+      stack: 'Flutter, Dart, OpenWeather API, Geolocation',
+      githubUrl: 'https://github.com/Gautam-Vaja/Weather_App',
+      bullets: [
+        'Built a real-time weather app using GPS location and map coordinates, parsing REST API data into a clean UI.',
+        'Shows temperature, air quality, humidity, wind, UV index and a 7-day forecast.',
+      ],
+    },
+    {
+      name: 'Mini Social Media Application',
+      stack: 'Flutter, Firebase Auth, Firestore, Cloud Storage',
+      githubUrl: 'https://github.com/Gautam-Vaja/Mini_Social_Media_Application',
+      bullets: [
+        'Built a social platform with authentication, real-time feed sync, profiles, image uploads and follow system.',
+        'Implemented likes and comment threads backed by Firestore and Cloud Storage.',
+      ],
+    },
+    {
+      name: 'Expense Tracker App',
+      stack: 'Flutter, Dart, Local Storage, UI Charts',
+      githubUrl: 'https://github.com/Gautam-Vaja/Expenses_Tracker_App',
+      bullets: [
+        'Built a finance tracker to log, categorize and filter transactions with local storage.',
+        'Added chart-based analytics so users can visualize spending habits and budgets.',
+      ],
+    },
+  ],
+  education: [
+    {
+      title: 'MCA (Pursuing)',
+      detail: 'Narandas Jethalal Sonecha Management & Technical Institute, GTU',
+      period: '2026 – Present',
+    },
+    {
+      title: 'BCA',
+      detail: 'Shri K.M. & Smt. K.K. Savjani BBA/BCA College, BKNMU (CGPA: 8.33/10)',
+      period: '2023 – 2026',
+    },
+  ],
+};
 
 export const EDUCATION_DATA: EducationItem[] = [
   {

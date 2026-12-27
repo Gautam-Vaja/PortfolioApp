@@ -10,8 +10,13 @@ import {
   Check,
   Send,
   FileText,
+  Download,
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolio-data';
+import {
+  PERSONAL_INFO,
+  RESUME_DOWNLOAD_NAME,
+  RESUME_PDF_PATH,
+} from '../data/portfolio-data';
 import { validateContactForm, sanitizeInput } from '../utils/portfolio-utils';
 import { ContactFormData } from '../types/portfolio';
 import { ScrollReveal } from './ui/MotionPrimitives';
@@ -233,6 +238,15 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
                 <FileText className="h-3.5 w-3.5 text-[var(--accent-coral-text)]" aria-hidden="true" />
                 <span>View Resume</span>
               </button>
+
+              <a
+                href={RESUME_PDF_PATH}
+                download={RESUME_DOWNLOAD_NAME}
+                className="magnetic-btn inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] no-underline"
+              >
+                <Download className="h-3.5 w-3.5 text-[var(--accent-coral-text)]" aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
 
               <a
                 href={PERSONAL_INFO.github}

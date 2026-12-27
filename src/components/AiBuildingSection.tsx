@@ -9,6 +9,8 @@ import {
   Palette,
   Zap,
   CheckCircle2,
+  Smartphone,
+  Terminal,
 } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio-data';
 import { Project } from '../types/portfolio';
@@ -38,6 +40,9 @@ const SAMPLE_PROMPTS = [
 
 export default function AiBuildingSection({ onSelectProject }: AiBuildingSectionProps) {
   const aiProject = PROJECTS.find((p) => p.id === 'ai-assistant') || PROJECTS[1];
+  const screenshots = aiProject.screenshots ?? [];
+  const [rightMode, setRightMode] = useState<'screens' | 'demo'>('screens');
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
   const [messages, setMessages] = useState([
     {
       sender: 'user',
@@ -158,78 +163,162 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
                     <div>
                       <div className="text-[11px] font-mono-label font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                        Interactive Preview
+                        {rightMode === 'screens' ? 'Captured App UI' : 'Interactive Preview'}
                       </div>
                       <div className="text-sm font-bold text-[var(--text-primary)]">
-                        Gemini Stream + SQLite Cache
+                        {rightMode === 'screens'
+                          ? 'Chat_App · GitHub Screens'
+                          : 'Gemini Stream + SQLite Cache'}
                       </div>
                     </div>
-                    <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-[10px] font-mono-label font-bold text-emerald-700 dark:text-emerald-300">
-                      Offline Ready
-                    </span>
-                  </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {SAMPLE_PROMPTS.map((item) => (
+                    <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] p-0.5 text-[11px] font-semibold">
                       <button
-                        key={item.label}
                         type="button"
-                        onClick={() => pushExchange(item.label, item.reply)}
-                        className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-violet-500/50 hover:text-[var(--text-primary)] cursor-pointer"
+                        onClick={() => setRightMode('screens')}
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                          rightMode === 'screens'
+                            ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
                       >
-                        {item.label}
+                        <Smartphone className="h-3 w-3" aria-hidden="true" />
+                        <span>Real UI</span>
                       </button>
-                    ))}
-                  </div>
-
-                  <div
-                    className="space-y-2.5 rounded-xl bg-[var(--bg-page)] p-3.5 max-h-56 overflow-y-auto"
-                    aria-live="polite"
-                  >
-                    {messages.map((msg, idx) => (
-                      <div
-                        key={`${idx}-${msg.text.slice(0, 14)}`}
-                        className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                      <button
+                        type="button"
+                        onClick={() => setRightMode('demo')}
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                          rightMode === 'demo'
+                            ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
                       >
-                        <div
-                          className={`max-w-[88%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
-                            msg.sender === 'user'
-                              ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
-                              : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-                          }`}
-                        >
-                          {msg.text}
-                        </div>
-                      </div>
-                    ))}
+                        <Terminal className="h-3 w-3" aria-hidden="true" />
+                        <span>Demo</span>
+                      </button>
+                    </div>
                   </div>
 
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      pushExchange(draft);
-                    }}
-                    className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2"
-                  >
-                    <label htmlFor="ai-preview-prompt" className="visually-hidden">
-                      Try a sample AI chat message
-                    </label>
-                    <input
-                      id="ai-preview-prompt"
-                      type="text"
-                      value={draft}
-                      onChange={(e) => setDraft(e.target.value)}
-                      placeholder="Test a chat prompt in preview..."
-                      className="min-w-0 flex-1 bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      aria-label="Send test prompt"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-coral)] text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer"
-                    >
-                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </form>
+                  {rightMode === 'screens' && screenshots.length > 0 ? (
+                    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(aiProject)}
+                        aria-label={`Inspect ${aiProject.title} screenshots`}
+                        className="relative aspect-[9/19.3] w-full max-w-[196px] shrink-0 overflow-hidden rounded-[26px] border-[5px] border-[#181b28] bg-[#0b0e17] shadow-lg cursor-pointer"
+                      >
+                        <img
+                          src={screenshots[Math.min(activeShotIdx, screenshots.length - 1)].src}
+                          alt={`${aiProject.title} — ${screenshots[Math.min(activeShotIdx, screenshots.length - 1)].label} screen`}
+                          className="h-full w-full object-cover object-top"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+
+                      <div className="flex w-full flex-col gap-2.5 sm:max-w-[200px]">
+                        <div className="grid grid-cols-2 gap-2">
+                          {screenshots.map((shot, idx) => {
+                            const selected = activeShotIdx === idx;
+                            return (
+                              <button
+                                key={shot.src}
+                                type="button"
+                                onClick={() => setActiveShotIdx(idx)}
+                                aria-pressed={selected}
+                                className={`flex flex-col items-center gap-1 rounded-xl border p-1.5 transition-all cursor-pointer ${
+                                  selected
+                                    ? 'border-[var(--accent-coral)] bg-[var(--bg-page)] ring-1 ring-[var(--accent-coral)]'
+                                    : 'border-[var(--border-subtle)] bg-[var(--bg-page)]/60 hover:border-[var(--border-strong)]'
+                                }`}
+                              >
+                                <img
+                                  src={shot.src}
+                                  alt={`${aiProject.title} ${shot.label}`}
+                                  className="h-24 w-12 rounded-md object-cover object-top"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                                <span className="text-[10px] font-semibold text-[var(--text-primary)]">
+                                  {shot.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {screenshots[activeShotIdx]?.caption && (
+                          <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
+                            {screenshots[activeShotIdx].caption}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SAMPLE_PROMPTS.map((item) => (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => pushExchange(item.label, item.reply)}
+                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-violet-500/50 hover:text-[var(--text-primary)] cursor-pointer"
+                          >
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div
+                        className="space-y-2.5 rounded-xl bg-[var(--bg-page)] p-3.5 max-h-56 overflow-y-auto"
+                        aria-live="polite"
+                      >
+                        {messages.map((msg, idx) => (
+                          <div
+                            key={`${idx}-${msg.text.slice(0, 14)}`}
+                            className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                          >
+                            <div
+                              className={`max-w-[88%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
+                                msg.sender === 'user'
+                                  ? 'bg-[var(--text-primary)] text-[var(--bg-surface)]'
+                                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                              }`}
+                            >
+                              {msg.text}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          pushExchange(draft);
+                        }}
+                        className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2"
+                      >
+                        <label htmlFor="ai-preview-prompt" className="visually-hidden">
+                          Try a sample AI chat message
+                        </label>
+                        <input
+                          id="ai-preview-prompt"
+                          type="text"
+                          value={draft}
+                          onChange={(e) => setDraft(e.target.value)}
+                          placeholder="Test a chat prompt in preview..."
+                          className="min-w-0 flex-1 bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          aria-label="Send test prompt"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-coral)] text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                        >
+                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </form>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

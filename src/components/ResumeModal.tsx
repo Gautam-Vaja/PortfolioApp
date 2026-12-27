@@ -1,13 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Printer, Mail, MapPin, Phone } from 'lucide-react';
+import { X, Printer, Download, ExternalLink } from 'lucide-react';
 import {
   PERSONAL_INFO,
-  PROJECTS,
-  SKILL_CATEGORIES,
-  EXPERIENCE_DATA,
-  EDUCATION_DATA,
+  RESUME_DOWNLOAD_NAME,
+  RESUME_PDF_PATH,
 } from '../data/portfolio-data';
 import { setScrollPaused } from '../hooks/useSmoothScroll';
+import ResumeDocument from './ResumeDocument';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -92,15 +91,36 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <a
+            href={RESUME_PDF_PATH}
+            download={RESUME_DOWNLOAD_NAME}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-coral)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-90 no-underline"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Download PDF</span>
+          </a>
+
+          <a
+            href={RESUME_PDF_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Resume PDF in new tab"
+            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] no-underline"
+          >
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Open</span>
+          </a>
+
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer sm:px-3.5"
+            aria-label="Print resume"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sm:hidden">PDF</span>
-            <span className="hidden sm:inline">Print / Save PDF</span>
+            <span className="hidden sm:inline">Print</span>
           </button>
+
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
@@ -113,162 +133,9 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
       </div>
 
-      {/* Printable Document Body */}
+      {/* Printable Document Body matching uploaded PDF */}
       <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 sm:p-10 print:p-0">
-        <div className="mx-auto max-w-3xl space-y-6">
-          {/* Header */}
-          <div className="border-b border-[var(--border-subtle)] pb-5">
-            <h1
-              id="resume-title"
-              className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl"
-            >
-              {PERSONAL_INFO.name}
-            </h1>
-            <p className="mt-1 text-sm font-bold text-[var(--accent-coral-text)]">
-              {PERSONAL_INFO.titles.join(' | ')}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-secondary)]">
-              <span className="flex items-center gap-1">
-                <MapPin className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
-                {PERSONAL_INFO.location}
-              </span>
-              <span className="flex items-center gap-1">
-                <Phone className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
-                {PERSONAL_INFO.phone}
-              </span>
-              <a
-                href={`mailto:${PERSONAL_INFO.email}`}
-                className="flex items-center gap-1 text-[var(--text-primary)] hover:underline"
-              >
-                <Mail className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
-                {PERSONAL_INFO.email}
-              </a>
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[var(--accent-coral-text)] hover:underline"
-              >
-                github.com/{PERSONAL_INFO.githubUser}
-              </a>
-            </div>
-          </div>
-
-          {/* Summary */}
-          <div>
-            <h2 className="text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
-              Summary
-            </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              {PERSONAL_INFO.summary}
-            </p>
-          </div>
-
-          {/* Experience */}
-          <div>
-            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
-              Experience
-            </h2>
-            <div className="space-y-4">
-              {EXPERIENCE_DATA.map((exp, idx) => (
-                <div key={idx} className="border-l-2 border-[var(--accent-coral)] pl-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="text-sm font-bold text-[var(--text-primary)]">{exp.role}</h3>
-                    <span className="text-xs font-mono-label text-[var(--text-muted)]">
-                      {exp.duration}
-                    </span>
-                  </div>
-                  <div className="text-xs font-semibold text-[var(--accent-coral-text)]">
-                    {exp.company} {exp.location ? `· ${exp.location}` : ''}
-                  </div>
-                  <ul className="mt-2 space-y-1 text-xs text-[var(--text-secondary)]">
-                    {exp.achievements.map((r, rIdx) => (
-                      <li key={rIdx} className="flex items-start gap-1.5">
-                        <span className="mt-1 shrink-0 text-[var(--accent-coral-text)]">•</span>
-                        <span>{r}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Selected Projects */}
-          <div>
-            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
-              Selected Projects
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {PROJECTS.map((proj) => (
-                <div
-                  key={proj.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3"
-                >
-                  <h3 className="text-xs font-bold text-[var(--text-primary)]">{proj.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-[var(--text-secondary)]">
-                    {proj.description}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {proj.technologies.slice(0, 4).map((tech, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[9px] font-mono-label text-[var(--text-secondary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Technical Skills */}
-          <div>
-            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
-              Technical Skills
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {SKILL_CATEGORIES.map((cat) => (
-                <div
-                  key={cat.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3"
-                >
-                  <div className="text-xs font-bold text-[var(--text-primary)]">{cat.title}</div>
-                  <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
-                    {cat.skills.map((s) => s.name).join(', ')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Education */}
-          <div>
-            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
-              Education
-            </h2>
-            <div className="space-y-3">
-              {EDUCATION_DATA.map((edu, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between"
-                >
-                  <div>
-                    <div className="text-xs font-bold text-[var(--text-primary)]">{edu.degree}</div>
-                    <div className="text-[11px] text-[var(--text-secondary)]">
-                      {edu.institution} {edu.grade ? `(${edu.grade})` : ''}
-                    </div>
-                  </div>
-                  <div className="mt-0.5 text-xs font-mono-label text-[var(--accent-coral-text)] sm:mt-0">
-                    {edu.period}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ResumeDocument />
       </div>
     </dialog>
   );

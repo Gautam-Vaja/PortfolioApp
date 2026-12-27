@@ -24,8 +24,10 @@ import {
   ArrowRight,
 } from 'lucide-react';
 
+import { Project } from '../types/portfolio';
+
 interface ProjectMockupVisualProps {
-  type: 'pilonmagic' | 'ai-assistant' | 'weather' | 'mini-social' | 'expense' | 'attendance';
+  type: Project['visualType'];
   interactive?: boolean;
 }
 
@@ -485,5 +487,9 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
     );
   }
 
-  return null;
+  return (
+    <div className="flex h-full min-h-[220px] items-center justify-center rounded-xl border border-slate-800 bg-[#0b101b] p-6 text-center text-xs text-slate-400">
+      Real UI screenshots &amp; interactive architecture view loaded above.
+    </div>
+  );
 }

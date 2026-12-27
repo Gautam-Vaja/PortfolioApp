@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   FileText,
+  Download,
   Smartphone,
   Sparkles,
   CloudSun,
@@ -14,7 +15,11 @@ import {
   Droplets,
   Wind,
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolio-data';
+import {
+  PERSONAL_INFO,
+  RESUME_DOWNLOAD_NAME,
+  RESUME_PDF_PATH,
+} from '../data/portfolio-data';
 import { scrollToTarget } from '../hooks/useSmoothScroll';
 
 interface HeroShowcaseProps {
@@ -629,6 +634,15 @@ export default function HeroShowcase({ onOpenResume }: HeroShowcaseProps) {
                 <FileText className="h-4 w-4 text-[var(--accent-coral-text)]" aria-hidden="true" />
                 <span>View Resume</span>
               </button>
+
+              <a
+                href={RESUME_PDF_PATH}
+                download={RESUME_DOWNLOAD_NAME}
+                className="magnetic-btn inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--border-strong)] active:scale-95 no-underline sm:px-5 sm:py-3"
+              >
+                <Download className="h-4 w-4 text-[var(--accent-coral-text)]" aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
             </div>
 
             {/* Compact Tech Chips on Mobile (< sm) */}

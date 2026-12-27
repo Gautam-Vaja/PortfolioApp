@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { X, Github, Check } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X, Github, Check, Layers, Smartphone } from 'lucide-react';
 import { Project } from '../types/portfolio';
 import ProjectMockupVisual from './ProjectMockupVisual';
 import { setScrollPaused } from '../hooks/useSmoothScroll';
@@ -11,6 +11,13 @@ interface ProjectDetailModalProps {
 
 export default function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
+  const [showInteractiveSim, setShowInteractiveSim] = useState(false);
+
+  useEffect(() => {
+    setActiveShotIdx(0);
+    setShowInteractiveSim(false);
+  }, [project?.id]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -108,10 +115,103 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
 
       {/* Scrollable Body */}
       <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-5 sm:space-y-6">
-        <div className="relative flex min-h-[180px] sm:min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b] p-3.5 sm:p-5">
-          <div className="w-full max-w-lg">
-            <ProjectMockupVisual type={project?.visualType || 'pilonmagic'} />
-          </div>
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b] p-4 sm:p-6">
+          {project?.screenshots && project.screenshots.length > 0 && !showInteractiveSim ? (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-mono-label text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                  <Smartphone className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                  <span>
+                    {project.screenshots[Math.min(activeShotIdx, project.screenshots.length - 1)]?.label} Screen
+                  </span>
+                </span>
+                {(['ai-assistant', 'weather', 'mini-social', 'expense'] as const).includes(
+                  project.visualType as 'ai-assistant' | 'weather' | 'mini-social' | 'expense'
+                ) && (
+                  <button
+                    type="button"
+                    onClick={() => setShowInteractiveSim(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold text-slate-200 hover:bg-white/15 cursor-pointer"
+                  >
+                    <Layers className="h-3 w-3" aria-hidden="true" />
+                    <span>Interactive Mockup</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-col items-center gap-5 md:flex-row md:items-center md:justify-center">
+                <div
+                  className={
+                    project.frameType === 'desktop'
+                      ? 'w-full max-w-md overflow-hidden rounded-xl border border-white/15 bg-[#e6eef3] shadow-2xl'
+                      : 'w-full max-w-[215px] aspect-[9/19.3] overflow-hidden rounded-[28px] border-[5px] border-[#252a3d] bg-[#0d1018] shadow-2xl'
+                  }
+                >
+                  <img
+                    src={project.screenshots[Math.min(activeShotIdx, project.screenshots.length - 1)]?.src}
+                    alt={`${project.title} — ${
+                      project.screenshots[Math.min(activeShotIdx, project.screenshots.length - 1)]?.label
+                    }`}
+                    className={
+                      project.frameType === 'desktop'
+                        ? 'aspect-[16/10] w-full object-contain'
+                        : 'h-full w-full object-cover object-top'
+                    }
+                  />
+                </div>
+
+                <div className="flex w-full flex-col gap-3 md:max-w-[240px]">
+                  {project.screenshots[Math.min(activeShotIdx, project.screenshots.length - 1)]?.caption && (
+                    <p className="text-xs leading-relaxed text-slate-300">
+                      {project.screenshots[Math.min(activeShotIdx, project.screenshots.length - 1)]?.caption}
+                    </p>
+                  )}
+                  <div className="grid grid-cols-2 gap-2">
+                    {project.screenshots.map((shot, idx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => setActiveShotIdx(idx)}
+                        aria-pressed={activeShotIdx === idx}
+                        className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[11px] font-semibold transition-all cursor-pointer ${
+                          activeShotIdx === idx
+                            ? 'border-orange-400 bg-white/14 text-white'
+                            : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25'
+                        }`}
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.label}
+                          className={`rounded object-cover object-top shrink-0 ${
+                            project.frameType === 'desktop' ? 'h-8 w-12 bg-[#e6eef3] object-contain' : 'h-10 w-5'
+                          }`}
+                        />
+                        <span className="truncate">{shot.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {project?.screenshots && project.screenshots.length > 0 && (
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowInteractiveSim(false)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold text-slate-200 hover:bg-white/15 cursor-pointer"
+                  >
+                    <Smartphone className="h-3 w-3" aria-hidden="true" />
+                    <span>Back to App Screenshots</span>
+                  </button>
+                </div>
+              )}
+              <div className="mx-auto w-full max-w-lg">
+                <ProjectMockupVisual type={project?.visualType || 'pilonmagic'} />
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

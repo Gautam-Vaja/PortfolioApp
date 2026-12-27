@@ -12,7 +12,8 @@ import { PROJECTS, SKILL_CATEGORIES } from '../data/portfolio-data';
 
 test('filterProjects returns all projects when category is "all"', () => {
   const result = filterProjects(PROJECTS, 'all');
-  assert.equal(result.length, 6);
+  assert.equal(result.length, PROJECTS.length);
+  assert.ok(result.length >= 6);
 });
 
 test('filterProjects correctly filters mobile category', () => {

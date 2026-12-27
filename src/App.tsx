@@ -9,6 +9,7 @@ import AiBuildingSection from './components/AiBuildingSection';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import TechnicalSkills from './components/TechnicalSkills';
 import HighlightsGrid from './components/HighlightsGrid';
+import ResumeSection from './components/ResumeSection';
 import ContactSection from './components/ContactSection';
 import PortfolioFooter from './components/PortfolioFooter';
 import ProjectDetailModal from './components/ProjectDetailModal';
@@ -49,6 +50,7 @@ export default function App() {
         <ExperienceTimeline />
         <TechnicalSkills />
         <HighlightsGrid />
+        <ResumeSection onOpenResume={() => setIsResumeOpen(true)} />
         <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 

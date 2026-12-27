@@ -1,4 +1,10 @@
-export type ProjectCategory = 'all' | 'mobile' | 'ai-backend' | 'react';
+export type ProjectCategory = 'all' | 'mobile' | 'ai-backend' | 'desktop' | 'react';
+
+export interface ProjectScreenshot {
+  label: string;
+  src: string;
+  caption?: string;
+}
 
 export interface Project {
   id: string;
@@ -13,7 +19,18 @@ export interface Project {
   demoUrl?: string;
   badge: string;
   accentColor: string;
-  visualType: 'pilonmagic' | 'ai-assistant' | 'weather' | 'mini-social' | 'expense' | 'attendance';
+  visualType:
+    | 'pilonmagic'
+    | 'ai-assistant'
+    | 'weather'
+    | 'mini-social'
+    | 'expense'
+    | 'attendance'
+    | 'docuvault'
+    | 'smart-queue'
+    | 'litequerytool';
+  screenshots?: ProjectScreenshot[];
+  frameType?: 'phone' | 'desktop';
 }
 
 export interface SkillCategory {

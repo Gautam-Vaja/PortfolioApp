@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Moon, Sun, Menu, X, FileText, ArrowUpRight } from 'lucide-react';
+import { Moon, Sun, Menu, X, FileText, ArrowUpRight, Download } from 'lucide-react';
+import { RESUME_DOWNLOAD_NAME, RESUME_PDF_PATH } from '../data/portfolio-data';
 import { scrollToTarget } from '../hooks/useSmoothScroll';
 
 interface HeaderNavProps {
@@ -414,6 +415,15 @@ export default function HeaderNav({ onOpenResume }: HeaderNavProps) {
               <FileText className="h-4 w-4 text-[var(--accent-coral-text)]" aria-hidden="true" />
               <span>View Resume (CV)</span>
             </button>
+            <a
+              href={RESUME_PDF_PATH}
+              download={RESUME_DOWNLOAD_NAME}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 rounded-xl bg-[var(--accent-coral)] px-3 py-2.5 text-sm font-bold text-white no-underline"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Download Resume PDF</span>
+            </a>
           </nav>
         </div>
       )}
