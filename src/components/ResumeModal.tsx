@@ -80,32 +80,33 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       className="portfolio-dialog"
     >
       {/* Top Control Bar */}
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-6 py-3.5 print:hidden">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-4 py-3 sm:px-6 sm:py-3.5 print:hidden">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="hidden text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] sm:inline">
             Curriculum Vitae
           </span>
-          <span className="text-xs text-[var(--text-muted)]">·</span>
-          <span className="text-xs font-mono-label font-semibold text-[var(--accent-coral-text)]">
+          <span className="hidden text-xs text-[var(--text-muted)] sm:inline">·</span>
+          <span className="truncate text-xs font-mono-label font-semibold text-[var(--accent-coral-text)]">
             {PERSONAL_INFO.name}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer sm:px-3.5"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Print / Save PDF</span>
+            <span className="sm:hidden">PDF</span>
+            <span className="hidden sm:inline">Print / Save PDF</span>
           </button>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close resume"
             autoFocus
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer sm:h-8 sm:w-8"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -113,7 +114,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       </div>
 
       {/* Printable Document Body */}
-      <div data-lenis-prevent className="flex-1 overflow-y-auto p-6 sm:p-10 print:p-0">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 sm:p-10 print:p-0">
         <div className="mx-auto max-w-3xl space-y-6">
           {/* Header */}
           <div className="border-b border-[var(--border-subtle)] pb-5">

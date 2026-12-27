@@ -101,11 +101,11 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] cursor-pointer sm:flex-nowrap sm:p-4"
+                className="flex items-center justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] cursor-pointer sm:p-4"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/12 text-[var(--accent-coral-text)]">
@@ -195,7 +195,7 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sm:col-span-2 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] no-underline sm:p-4"
+                className="md:col-span-2 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] no-underline sm:p-4"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400">

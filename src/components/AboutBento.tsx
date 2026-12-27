@@ -215,7 +215,7 @@ export default function AboutBento() {
                 </h3>
               </div>
 
-              <ol className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+              <ol className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
                 {WORKFLOW_STEPS.map((step, idx) => (
                   <li
                     key={step.num}

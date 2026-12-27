@@ -161,26 +161,52 @@ export default function HeaderNav({ onOpenResume }: HeaderNavProps) {
     };
   }, []);
 
-  // Position sliding pill behind active link
+  // Position sliding pill behind active link & close mobile drawer on resize/Escape
   useEffect(() => {
-    const pill = pillRef.current;
-    const nav = navContainerRef.current;
-    if (!pill || !nav) return;
+    const updatePill = () => {
+      const pill = pillRef.current;
+      const nav = navContainerRef.current;
+      if (!pill || !nav) return;
 
-    const activeLink = activeId ? linkRefs.current[activeId] : null;
-    if (!activeLink) {
-      pill.style.opacity = '0';
-      return;
-    }
+      const activeLink = activeId ? linkRefs.current[activeId] : null;
+      if (!activeLink) {
+        pill.style.opacity = '0';
+        return;
+      }
 
-    const navRect = nav.getBoundingClientRect();
-    const linkRect = activeLink.getBoundingClientRect();
-    const offsetX = linkRect.left - navRect.left;
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      const offsetX = linkRect.left - navRect.left;
 
-    pill.style.opacity = '1';
-    pill.style.width = `${linkRect.width}px`;
-    pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      pill.style.opacity = '1';
+      pill.style.width = `${linkRect.width}px`;
+      pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+    };
+
+    updatePill();
+    window.addEventListener('resize', updatePill, { passive: true });
+    return () => window.removeEventListener('resize', updatePill);
   }, [activeId]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // 13. Circular View Transitions reveal from theme toggle button (650ms with fallback)
   const toggleTheme = () => {
@@ -262,14 +288,14 @@ export default function HeaderNav({ onOpenResume }: HeaderNavProps) {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--text-primary)] text-xs font-extrabold text-[var(--bg-surface)] shadow-sm transition-transform hover:scale-105">
             GV
           </span>
-          <span className="hidden sm:inline">Gautam Vaja</span>
+          <span className="hidden sm:inline md:hidden lg:inline">Gautam Vaja</span>
         </a>
 
         {/* 10. Center Primary Navigation with Sliding Active Pill */}
         <nav
           ref={navContainerRef}
           aria-label="Primary"
-          className="relative hidden md:flex items-center gap-1"
+          className="relative hidden md:flex items-center gap-0.5 lg:gap-1"
         >
           <span
             ref={pillRef}
@@ -292,7 +318,7 @@ export default function HeaderNav({ onOpenResume }: HeaderNavProps) {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative z-10 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors no-underline ${
+                className={`relative z-10 rounded-full px-2.5 lg:px-3.5 py-1.5 text-xs font-semibold transition-colors no-underline ${
                   isActive
                     ? 'text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'

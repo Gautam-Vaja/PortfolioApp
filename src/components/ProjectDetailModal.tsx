@@ -75,20 +75,20 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
       className="portfolio-dialog"
     >
       {/* Top Modal Header */}
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-6 py-4">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <span
-            className="h-3 w-3 rounded-full"
+            className="h-3 w-3 shrink-0 rounded-full"
             style={{ backgroundColor: project?.accentColor || 'var(--accent-coral)' }}
             aria-hidden="true"
           />
-          <div>
-            <span className="text-[11px] font-mono-label font-semibold uppercase tracking-wider text-[var(--accent-coral-text)]">
+          <div className="min-w-0">
+            <span className="block truncate text-[11px] font-mono-label font-semibold uppercase tracking-wider text-[var(--accent-coral-text)]">
               {project?.badge}
             </span>
             <h1
               id="modal-project-title"
-              className="text-lg font-extrabold text-[var(--text-primary)] sm:text-xl"
+              className="truncate text-base font-extrabold text-[var(--text-primary)] sm:text-xl"
             >
               {project?.title}
             </h1>
@@ -100,15 +100,15 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
           onClick={() => dialogRef.current?.close()}
           aria-label="Close project modal"
           autoFocus
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer sm:h-8 sm:w-8"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       {/* Scrollable Body */}
-      <div data-lenis-prevent className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
-        <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b] p-5">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div className="relative flex min-h-[180px] sm:min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b] p-3.5 sm:p-5">
           <div className="w-full max-w-lg">
             <ProjectMockupVisual type={project?.visualType || 'pilonmagic'} />
           </div>

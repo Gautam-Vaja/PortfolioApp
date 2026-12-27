@@ -506,14 +506,22 @@ dialog.portfolio-dialog {
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 24px;
+  border-radius: 20px;
   background-color: var(--bg-surface);
   color: var(--text-primary);
   box-shadow: var(--shadow-float);
-  max-width: min(92vw, 56rem);
+  max-width: min(94vw, 56rem);
   width: 100%;
-  max-height: 90dvh;
+  max-height: 92dvh;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  dialog.portfolio-dialog {
+    border-radius: 24px;
+    max-width: min(92vw, 56rem);
+    max-height: 90dvh;
+  }
 }
 
 dialog.portfolio-dialog[open] {

@@ -652,7 +652,7 @@ export default function HeroShowcase({ onOpenResume }: HeroShowcaseProps) {
             onMouseEnter={() => setIsHoveringPhone(true)}
             onMouseLeave={() => setIsHoveringPhone(false)}
           >
-            <div className="relative mx-auto w-full max-w-[310px] sm:max-w-[350px]">
+            <div className="relative mx-auto w-full max-w-[310px] sm:max-w-[372px] lg:max-w-[356px]">
               {/* Floating Corner Badges */}
               <div className="surface-card float-badge-a pointer-events-none absolute left-0 top-10 z-20 hidden w-max whitespace-nowrap items-center gap-2 rounded-xl px-3 py-1.5 text-[11px] font-bold text-[var(--text-primary)] shadow-md sm:flex lg:-left-2">
                 <span className="h-2 w-2 rounded-full bg-[#0284c7]" aria-hidden="true" />

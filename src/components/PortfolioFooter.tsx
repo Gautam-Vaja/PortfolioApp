@@ -5,11 +5,11 @@ import { scrollToTarget } from '../hooks/useSmoothScroll';
 
 export default function PortfolioFooter() {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-page)] pt-10 pb-8">
+    <footer className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-page)] pt-10 pb-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
         {/* Giant Outlined Watermark matching reference */}
         <div
-          className="footer-watermark text-center text-[clamp(3rem,12vw,8.5rem)] font-extrabold leading-none tracking-tight"
+          className="footer-watermark text-center text-[clamp(2.1rem,10vw,8.5rem)] font-extrabold leading-none tracking-tight"
           aria-hidden="true"
         >
           {PERSONAL_INFO.name}
