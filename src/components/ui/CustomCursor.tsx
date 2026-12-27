@@ -1,137 +1,106 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
-  const [cursorState, setCursorState] = useState<'default' | 'hover' | 'drag' | 'card'>('default');
-  const [cursorLabel, setCursorLabel] = useState<string>('');
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const isVisibleRef = useRef<boolean>(false);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
-    // Disable on touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReduced || !isFinePointer) return;
+
+    setEnabled(true);
 
     let mouseX = -100;
     let mouseY = -100;
-    let currentX = -100;
-    let currentY = -100;
-    let animId: number;
+    let curX = -100;
+    let curY = -100;
+    let rafId = 0;
+    let isShown = false;
+    let isHovered = false;
 
-    const onMouseMove = (e: MouseEvent) => {
+    const render = () => {
+      rafId = 0;
+      const dx = mouseX - curX;
+      const dy = mouseY - curY;
+
+      // Smooth lerp 0.22
+      curX += dx * 0.22;
+      curY += dy * 0.22;
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
 
-      if (!isVisibleRef.current) {
-        isVisibleRef.current = true;
-        setIsVisible(true);
-        currentX = mouseX;
-        currentY = mouseY;
+      if (!isShown) {
+        isShown = true;
+        curX = mouseX;
+        curY = mouseY;
+        setVisible(true);
       }
 
-      // Inspect target to determine cursor state
       const target = e.target as HTMLElement | null;
-      if (!target) return;
+      const interactive = Boolean(
+        target?.closest('a, button, [role="tab"], [role="button"], input, textarea, select')
+      );
+      if (interactive !== isHovered) {
+        isHovered = interactive;
+        setHovered(interactive);
+      }
 
-      const interactive = target.closest('button, a, input, textarea, [role="button"], [data-cursor]');
-      const dragArea = target.closest('[data-cursor-drag], canvas');
-      const cardArea = target.closest('[data-cursor-card]');
-
-      if (dragArea) {
-        setCursorState('drag');
-        setCursorLabel('DRAG');
-      } else if (cardArea) {
-        setCursorState('card');
-        setCursorLabel('VIEW');
-      } else if (interactive) {
-        setCursorState('hover');
-        setCursorLabel('');
-      } else {
-        setCursorState('default');
-        setCursorLabel('');
+      if (!rafId) {
+        rafId = requestAnimationFrame(render);
       }
     };
 
-    const onMouseLeave = () => {
-      isVisibleRef.current = false;
-      setIsVisible(false);
+    const onLeave = () => {
+      isShown = false;
+      setVisible(false);
     };
 
-    const onMouseEnter = () => {
-      isVisibleRef.current = true;
-      setIsVisible(true);
-    };
-
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    document.addEventListener('mouseleave', onMouseLeave);
-    document.addEventListener('mouseenter', onMouseEnter);
-
-    // Smooth lerp loop for outer ring
-    const render = () => {
-      const ease = 0.2;
-      currentX += (mouseX - currentX) * ease;
-      currentY += (mouseY - currentY) * ease;
-
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-      }
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      }
-
-      animId = requestAnimationFrame(render);
-    };
-
-    animId = requestAnimationFrame(render);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseleave', onMouseLeave);
-      document.removeEventListener('mouseenter', onMouseEnter);
-      cancelAnimationFrame(animId);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('mouseleave', onLeave);
     };
   }, []);
 
-  const getSizeClasses = () => {
-    switch (cursorState) {
-      case 'drag':
-        return 'w-16 h-16 -ml-8 -mt-8 border-[#35D5FF] bg-[#00A8FF]/15 backdrop-blur-sm';
-      case 'card':
-        return 'w-16 h-16 -ml-8 -mt-8 border-[#FF9A45] bg-[#FF9A45]/15 backdrop-blur-sm';
-      case 'hover':
-        return 'w-12 h-12 -ml-6 -mt-6 border-[#35D5FF] bg-[#00A8FF]/20 scale-110';
-      default:
-        return 'w-8 h-8 -ml-4 -mt-4 border-[#35D5FF]/50 bg-transparent';
-    }
-  };
+  if (!enabled) return null;
 
   return (
-    <aside
+    <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden select-none transition-opacity duration-300"
-      style={{ opacity: isVisible ? 1 : 0 }}
+      className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+      style={{
+        opacity: visible ? 1 : 0,
+        transition: 'opacity 0.25s cubic-bezier(0.2, 0.75, 0.1, 1)',
+      }}
     >
-      {/* Outer Smooth Lerp Ring */}
       <div
-        ref={cursorRef}
-        className={`fixed top-0 left-0 rounded-full border border-solid transition-[width,height,background-color,border-color,transform] duration-200 ease-out flex items-center justify-center shadow-[0_0_15px_rgba(0,168,255,0.3)] will-change-transform ${getSizeClasses()}`}
-      >
-        {cursorLabel && (
-          <span className="text-[9px] font-mono font-bold tracking-widest text-[#F4F8FF] uppercase">
-            {cursorLabel}
-          </span>
-        )}
-      </div>
-
-      {/* Center Precision Dot */}
-      <div
-        ref={dotRef}
-        className={`fixed top-0 left-0 -ml-1 -mt-1 h-2 w-2 rounded-full transition-opacity duration-150 will-change-transform ${
-          cursorState === 'hover' || cursorState === 'drag' || cursorState === 'card'
-            ? 'opacity-0'
-            : 'bg-[#35D5FF] shadow-[0_0_8px_#35D5FF] opacity-100'
-        }`}
+        ref={ringRef}
+        className="fixed left-0 top-0 -ml-4 -mt-4 h-8 w-8 rounded-full border-[1.75px] will-change-transform"
+        style={{
+          borderColor: hovered ? 'var(--accent-coral)' : 'var(--border-strong)',
+          backgroundColor: hovered ? 'var(--accent-coral-soft)' : 'transparent',
+          scale: hovered ? '1.65' : '1',
+          transition:
+            'scale 0.25s cubic-bezier(0.2, 0.75, 0.1, 1), border-color 0.2s ease, background-color 0.2s ease',
+        }}
       />
-    </aside>
+    </div>
   );
 }

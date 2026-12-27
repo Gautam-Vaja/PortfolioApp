@@ -10,7 +10,6 @@ import {
   Zap,
   CheckCircle2,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { PROJECTS } from '../data/portfolio-data';
 import { Project } from '../types/portfolio';
 import { ScrollReveal } from './ui/MotionPrimitives';
@@ -68,7 +67,6 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
   return (
     <section id="ai-projects" className="py-14 sm:py-20 lg:py-24 border-t border-[var(--border-subtle)]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
-        {/* Section Header */}
         <ScrollReveal className="max-w-2xl space-y-2">
           <p className="text-xs font-mono-label font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
             03 / AI &amp; Intelligent Workflows
@@ -84,11 +82,9 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
           </p>
         </ScrollReveal>
 
-        {/* Wide AI Feature Showcase Card */}
         <ScrollReveal>
-          <article className="surface-card wash-amber rounded-3xl p-5 sm:p-8 space-y-6">
+          <article className="surface-card spotlight-card wash-amber rounded-3xl p-5 sm:p-8 space-y-6">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-              {/* Left Details */}
               <div className="min-w-0 lg:col-span-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-3 py-1 text-[10px] font-mono-label font-bold uppercase tracking-wider text-white">
@@ -140,7 +136,7 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                   <button
                     type="button"
                     onClick={() => onSelectProject(aiProject)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--bg-surface)] transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                    className="magnetic-btn inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--bg-surface)] hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Full Architecture</span>
@@ -157,7 +153,6 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                 </div>
               </div>
 
-              {/* Right Interactive Simulator Panel */}
               <div className="min-w-0 lg:col-span-6">
                 <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-sm space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -174,7 +169,6 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                     </span>
                   </div>
 
-                  {/* Quick Sample Chips */}
                   <div className="flex flex-wrap gap-1.5">
                     {SAMPLE_PROMPTS.map((item) => (
                       <button
@@ -188,17 +182,13 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                     ))}
                   </div>
 
-                  {/* Message Thread */}
                   <div
                     className="space-y-2.5 rounded-xl bg-[var(--bg-page)] p-3.5 max-h-56 overflow-y-auto"
                     aria-live="polite"
                   >
                     {messages.map((msg, idx) => (
-                      <motion.div
+                      <div
                         key={`${idx}-${msg.text.slice(0, 14)}`}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.22 }}
                         className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                       >
                         <div
@@ -210,11 +200,10 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
                         >
                           {msg.text}
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
 
-                  {/* Interactive Input Bar */}
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
@@ -245,7 +234,6 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
               </div>
             </div>
 
-            {/* Bottom 4 Architecture KPIs inside the card */}
             <div className="grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { icon: Zap, label: 'Low-Latency Streams', desc: 'Formatted Markdown replies' },
@@ -255,18 +243,16 @@ export default function AiBuildingSection({ onSelectProject }: AiBuildingSection
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <motion.div
+                  <div
                     key={item.label}
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.18 }}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <Icon className="h-4 w-4 text-[var(--accent-coral-text)]" aria-hidden="true" />
                     <div className="mt-1.5 text-xs font-extrabold text-[var(--text-primary)]">
                       {item.label}
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">{item.desc}</div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

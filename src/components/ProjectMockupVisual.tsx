@@ -261,7 +261,7 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
             <MapPin className="h-3.5 w-3.5 text-sky-400" />
             <span className="font-semibold">Gujarat, IN</span>
           </div>
-          <span className="text-[10px] text-sky-400 font-mono">Open-Meteo API</span>
+          <span className="text-[10px] text-sky-400 font-mono">OpenWeather API</span>
         </div>
 
         {/* Main temperature visual */}
@@ -327,7 +327,7 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
             </div>
             <div>
               <p className="font-semibold text-slate-200 text-xs">Gautam Vaja</p>
-              <p className="text-[10px] text-slate-400">React Native · Firebase</p>
+              <p className="text-[10px] text-slate-400">Flutter · Firebase</p>
             </div>
           </div>
           <span className="text-[10px] text-slate-500">2h ago</span>
@@ -336,7 +336,7 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
         {/* Media card presentation */}
         <div className="my-2.5 flex flex-1 flex-col justify-between rounded-lg border border-pink-500/20 bg-gradient-to-br from-pink-950/20 via-slate-950 to-slate-900 p-3">
           <p className="text-slate-300 text-[11px] leading-relaxed">
-            Building cross-platform mobile apps with React Native, Cloud Firestore, and real-time social feeds! 🚀
+            Building cross-platform mobile apps with Flutter, Cloud Firestore, and real-time social feeds! 🚀
           </p>
           <div className="mt-2 flex items-center justify-between rounded bg-slate-900/80 px-2 py-1 text-[10px] text-slate-400 font-mono">
             <span>Cloud Firestore Sync</span>
@@ -375,10 +375,10 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
   /* ---------------- 5. EXPENSE TRACKER ---------------- */
   if (type === 'expense') {
     const categories = [
-      { name: 'Food & Dining', percent: 35, color: '#C6FF5E', amount: '$315' },
-      { name: 'Tech & Gadgets', percent: 30, color: '#9B8CFF', amount: '$270' },
-      { name: 'Transit & Fuel', percent: 20, color: '#38BDF8', amount: '$180' },
-      { name: 'Bills & Sub', percent: 15, color: '#F472B6', amount: '$135' },
+      { name: 'Food & Dining', percent: 35, color: '#C6FF5E', amount: '₹6,200' },
+      { name: 'Tech & Gadgets', percent: 30, color: '#9B8CFF', amount: '₹4,800' },
+      { name: 'Transit & Fuel', percent: 20, color: '#38BDF8', amount: '₹3,200' },
+      { name: 'Bills & Sub', percent: 15, color: '#F472B6', amount: '₹4,250' },
     ];
 
     return (
@@ -387,11 +387,11 @@ export default function ProjectMockupVisual({ type, interactive = true }: Projec
         <div className="flex items-center justify-between border-b border-slate-800 pb-2">
           <div>
             <p className="text-[10px] text-slate-400 uppercase tracking-wider">Monthly Outflow</p>
-            <p className="text-xl font-bold text-white">$900.00</p>
+            <p className="text-xl font-bold text-white">₹18,450</p>
           </div>
           <div className="text-right">
             <p className="text-[10px] text-slate-400 uppercase tracking-wider">Remaining</p>
-            <p className="text-sm font-semibold text-[#C6FF5E] font-mono">$1,100.00</p>
+            <p className="text-sm font-semibold text-[#C6FF5E] font-mono">₹11,550</p>
           </div>
         </div>
 

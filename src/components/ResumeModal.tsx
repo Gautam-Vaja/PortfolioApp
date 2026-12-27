@@ -7,6 +7,7 @@ import {
   EXPERIENCE_DATA,
   EDUCATION_DATA,
 } from '../data/portfolio-data';
+import { setScrollPaused } from '../hooks/useSmoothScroll';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -24,9 +25,17 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       if (!dialog.open) {
         dialog.showModal();
       }
-    } else if (dialog.open) {
-      dialog.close();
+      setScrollPaused(true);
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+      setScrollPaused(false);
     }
+
+    return () => {
+      setScrollPaused(false);
+    };
   }, [isOpen]);
 
   // Fallback light dismiss where dialog[closedby] is not natively supported
@@ -104,7 +113,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       </div>
 
       {/* Printable Document Body */}
-      <div className="flex-1 overflow-y-auto p-6 sm:p-10 print:p-0">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-6 sm:p-10 print:p-0">
         <div className="mx-auto max-w-3xl space-y-6">
           {/* Header */}
           <div className="border-b border-[var(--border-subtle)] pb-5">

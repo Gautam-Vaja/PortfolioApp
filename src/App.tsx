@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MotionConfig } from 'motion/react';
 import HeaderNav from './components/HeaderNav';
 import HeroShowcase from './components/HeroShowcase';
 import MetricsStrip from './components/MetricsStrip';
@@ -14,7 +13,9 @@ import ContactSection from './components/ContactSection';
 import PortfolioFooter from './components/PortfolioFooter';
 import ProjectDetailModal from './components/ProjectDetailModal';
 import ResumeModal from './components/ResumeModal';
+import CustomCursor from './components/ui/CustomCursor';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
+import { usePointerMicroInteractions } from './hooks/usePointerMicroInteractions';
 import { Project } from './types/portfolio';
 
 export default function App() {
@@ -22,45 +23,47 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
 
   useSmoothScroll();
+  usePointerMicroInteractions();
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-        {/* Accessible Skip Link */}
-        <a href="#main-content" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+      {/* Accessible Skip Link */}
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
 
-        {/* Sticky Frosted Header Navigation */}
-        <HeaderNav onOpenResume={() => setIsResumeOpen(true)} />
+      {/* Phase 3: Desktop Custom Cursor Ring (lerp 0.22) */}
+      <CustomCursor />
 
-        {/* Main Content */}
-        <main id="main-content" tabIndex={-1}>
-          <HeroShowcase onOpenResume={() => setIsResumeOpen(true)} />
-          <MetricsStrip />
-          <TechTicker />
-          <AboutBento />
-          <MobileAppsShowcase onSelectProject={(project) => setSelectedProject(project)} />
-          <AiBuildingSection onSelectProject={(project) => setSelectedProject(project)} />
-          <ExperienceTimeline />
-          <TechnicalSkills />
-          <HighlightsGrid />
-          <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
-        </main>
+      {/* Sticky Frosted Header Navigation + Progress Bar + Sliding Pill */}
+      <HeaderNav onOpenResume={() => setIsResumeOpen(true)} />
 
-        <PortfolioFooter />
+      {/* Main Content */}
+      <main id="main-content" tabIndex={-1}>
+        <HeroShowcase onOpenResume={() => setIsResumeOpen(true)} />
+        <MetricsStrip />
+        <TechTicker />
+        <AboutBento />
+        <MobileAppsShowcase onSelectProject={(project) => setSelectedProject(project)} />
+        <AiBuildingSection onSelectProject={(project) => setSelectedProject(project)} />
+        <ExperienceTimeline />
+        <TechnicalSkills />
+        <HighlightsGrid />
+        <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
+      </main>
 
-        {/* Native <dialog> Modals */}
-        <ProjectDetailModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+      <PortfolioFooter />
 
-        <ResumeModal
-          isOpen={isResumeOpen}
-          onClose={() => setIsResumeOpen(false)}
-        />
-      </div>
-    </MotionConfig>
+      {/* Native <dialog> Modals */}
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+      />
+    </div>
   );
 }

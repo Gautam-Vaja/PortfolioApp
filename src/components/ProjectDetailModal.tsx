@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { X, Github, Check } from 'lucide-react';
 import { Project } from '../types/portfolio';
 import ProjectMockupVisual from './ProjectMockupVisual';
+import { setScrollPaused } from '../hooks/useSmoothScroll';
 
 interface ProjectDetailModalProps {
   project: Project | null;
@@ -19,9 +20,17 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
       if (!dialog.open) {
         dialog.showModal();
       }
-    } else if (dialog.open) {
-      dialog.close();
+      setScrollPaused(true);
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+      setScrollPaused(false);
     }
+
+    return () => {
+      setScrollPaused(false);
+    };
   }, [project]);
 
   // Fallback light dismiss where dialog[closedby] is not natively supported
@@ -98,7 +107,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
         <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b] p-5">
           <div className="w-full max-w-lg">
             <ProjectMockupVisual type={project?.visualType || 'pilonmagic'} />

@@ -1,10 +1,72 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Briefcase, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { EXPERIENCE_DATA, EDUCATION_DATA } from '../data/portfolio-data';
 import { ScrollReveal } from './ui/MotionPrimitives';
 
 export default function ExperienceTimeline() {
   const internship = EXPERIENCE_DATA[0];
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const fillLineRef = useRef<HTMLDivElement>(null);
+  const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [litDots, setLitDots] = useState<boolean[]>(() =>
+    new Array(1 + EDUCATION_DATA.length).fill(false)
+  );
+
+  // 9. Experience/education timeline line fills as user scrolls & dots light up when passed
+  useEffect(() => {
+    const timelineEl = timelineRef.current;
+    if (!timelineEl) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      if (fillLineRef.current) fillLineRef.current.style.transform = 'scaleY(1)';
+      setLitDots(new Array(1 + EDUCATION_DATA.length).fill(true));
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateTimeline = () => {
+      rafId = 0;
+      const rect = timelineEl.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.68;
+      const progress = Math.max(
+        0,
+        Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height))
+      );
+
+      if (fillLineRef.current) {
+        fillLineRef.current.style.transform = `scaleY(${progress.toFixed(4)})`;
+      }
+
+      const nextLit = dotRefs.current.map((dot) => {
+        if (!dot) return false;
+        const dr = dot.getBoundingClientRect();
+        return dr.top + dr.height * 0.5 <= triggerY;
+      });
+
+      setLitDots((prev) => {
+        if (prev.length === nextLit.length && prev.every((v, i) => v === nextLit[i])) {
+          return prev;
+        }
+        return nextLit;
+      });
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateTimeline);
+    };
+
+    updateTimeline();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
     <section id="experience" className="py-14 sm:py-20 lg:py-24 border-t border-[var(--border-subtle)]">
@@ -22,26 +84,46 @@ export default function ExperienceTimeline() {
           </h2>
         </ScrollReveal>
 
-        {/* Timeline Rows */}
-        <div className="space-y-6 border-l-2 border-[var(--border-subtle)] pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
+        {/* Scroll-Filling Timeline */}
+        <div ref={timelineRef} className="relative space-y-6 pl-8 sm:pl-10">
+          {/* Background Track & Scroll-Filled Line */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-4 left-[15px] top-3 w-[2px] rounded-full bg-[var(--border-subtle)]"
+          >
+            <div
+              ref={fillLineRef}
+              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[var(--accent-coral)] via-violet-500 to-sky-500 will-change-transform"
+              style={{ transform: 'scaleY(0)' }}
+            />
+          </div>
+
           {/* 1. Internship Experience Row */}
           <ScrollReveal>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              <div className="lg:col-span-3 flex items-start gap-3 pt-1">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--accent-coral-text)] shadow-xs">
-                  <Briefcase className="h-4 w-4" aria-hidden="true" />
+            <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div
+                ref={(el) => {
+                  dotRefs.current[0] = el;
+                }}
+                className={`absolute -left-8 sm:-left-10 top-1 z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                  litDots[0]
+                    ? 'border-[var(--accent-coral)] bg-[var(--accent-coral)] text-white shadow-[0_0_16px_rgba(234,78,44,0.4)] scale-105'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                }`}
+              >
+                <Briefcase className="h-4 w-4" aria-hidden="true" />
+              </div>
+
+              <div className="lg:col-span-3 pt-1">
+                <div className="text-xs font-extrabold text-[var(--text-primary)]">
+                  {internship.duration}
                 </div>
-                <div>
-                  <div className="text-xs font-extrabold text-[var(--text-primary)]">
-                    {internship.duration}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {internship.location}
-                  </div>
+                <div className="text-xs text-[var(--text-muted)]">
+                  {internship.location}
                 </div>
               </div>
 
-              <div className="surface-card wash-coral min-w-0 rounded-3xl p-5 sm:p-7 lg:col-span-9 space-y-4">
+              <div className="surface-card spotlight-card wash-coral min-w-0 rounded-3xl p-5 sm:p-7 lg:col-span-9 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="text-lg font-extrabold text-[var(--text-primary)]">
@@ -104,60 +186,72 @@ export default function ExperienceTimeline() {
           </ScrollReveal>
 
           {/* 2. Education Rows */}
-          {EDUCATION_DATA.map((edu, idx) => (
-            <ScrollReveal key={edu.degree} delay={idx * 0.04}>
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-3 flex items-start gap-3 pt-1">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sky-600 dark:text-sky-400 shadow-xs">
+          {EDUCATION_DATA.map((edu, idx) => {
+            const dotIndex = idx + 1;
+            const isLit = litDots[dotIndex];
+            return (
+              <ScrollReveal key={edu.degree} delay={idx * 60}>
+                <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  <div
+                    ref={(el) => {
+                      dotRefs.current[dotIndex] = el;
+                    }}
+                    className={`absolute -left-8 sm:-left-10 top-1 z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      isLit
+                        ? 'border-sky-500 bg-sky-500 text-white shadow-[0_0_16px_rgba(14,165,233,0.4)] scale-105'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                    }`}
+                  >
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div>
+
+                  <div className="lg:col-span-3 pt-1">
                     <div className="text-xs font-extrabold text-[var(--text-primary)]">
                       {edu.period}
                     </div>
                     <div className="text-xs text-[var(--text-muted)]">{edu.status}</div>
                   </div>
-                </div>
 
-                <div className="surface-card min-w-0 rounded-3xl p-5 sm:p-6 lg:col-span-9 space-y-2.5">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-extrabold text-[var(--text-primary)]">
-                        {edu.degree}
-                      </h3>
-                      <p className="text-xs font-medium text-[var(--text-muted)]">
-                        {edu.institution}
-                      </p>
+                  <div className="surface-card spotlight-card min-w-0 rounded-3xl p-5 sm:p-6 lg:col-span-9 space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-base font-extrabold text-[var(--text-primary)]">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-xs font-medium text-[var(--text-muted)]">
+                          {edu.institution}
+                        </p>
+                      </div>
+                      {edu.grade && (
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-[11px] font-mono-label font-bold text-[var(--text-primary)]">
+                          {edu.grade}
+                        </span>
+                      )}
                     </div>
-                    {edu.grade && (
-                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-[11px] font-mono-label font-bold text-[var(--text-primary)]">
-                        {edu.grade}
-                      </span>
+
+                    {edu.description && (
+                      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {edu.description}
+                      </p>
+                    )}
+
+                    {edu.keyAreas && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {edu.keyAreas.map((area) => (
+                          <span
+                            key={area}
+                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                          >
+                            {area}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
-
-                  {edu.description && (
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {edu.description}
-                    </p>
-                  )}
-
-                  {edu.keyAreas && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {edu.keyAreas.map((area) => (
-                        <span
-                          key={area}
-                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
-                        >
-                          {area}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

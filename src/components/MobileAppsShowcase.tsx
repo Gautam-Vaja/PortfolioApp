@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Eye,
@@ -26,7 +26,6 @@ import {
   FileText,
   ScanLine,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { PROJECTS } from '../data/portfolio-data';
 import { Project } from '../types/portfolio';
 import { ScrollReveal } from './ui/MotionPrimitives';
@@ -52,15 +51,15 @@ function PhoneShell({
 }) {
   return (
     <div
-      className={`mx-auto flex aspect-[9/19] w-full max-w-[266px] flex-col justify-between overflow-hidden rounded-[40px] border-[7px] border-[#181b28] p-3 shadow-[0_26px_54px_-14px_rgba(18,20,38,0.36)] ${bgClass}`}
+      className={`mx-auto flex aspect-[9/17.6] w-full max-w-[228px] flex-col justify-between overflow-hidden rounded-[34px] border-[6px] border-[#181b28] p-2.5 shadow-[0_22px_46px_-14px_rgba(18,20,38,0.34)] ${bgClass}`}
     >
       {/* iOS Status Bar + Dynamic Island */}
-      <div className="flex items-center justify-between px-1.5 pb-2 pt-0.5 text-[10px] font-semibold">
+      <div className="flex items-center justify-between px-1.5 pb-1.5 pt-0.5 text-[9px] font-semibold">
         <span>9:41</span>
-        <div className="h-4 w-20 rounded-full bg-black" aria-hidden="true" />
+        <div className="h-3.5 w-16 rounded-full bg-black" aria-hidden="true" />
         <div className="flex items-center gap-1" aria-hidden="true">
           <Wifi className="h-2.5 w-2.5" />
-          <BatteryCharging className="h-3 w-3" />
+          <BatteryCharging className="h-2.5 w-2.5" />
         </div>
       </div>
 
@@ -70,7 +69,7 @@ function PhoneShell({
       </div>
 
       {/* Home Indicator */}
-      <div className="mx-auto mt-2 h-1 w-24 shrink-0 rounded-full bg-current opacity-25" />
+      <div className="mx-auto mt-1.5 h-1 w-20 shrink-0 rounded-full bg-current opacity-25" />
     </div>
   );
 }
@@ -82,20 +81,19 @@ function PilonMagicScreen() {
 
   return (
     <PhoneShell bgClass="bg-[#0d1018] text-white">
-      <div className="flex min-h-0 flex-1 flex-col space-y-2.5">
-        {/* App Header */}
-        <div className="flex items-center justify-between px-1">
+      <div className="flex min-h-0 flex-1 flex-col space-y-2">
+        <div className="flex items-center justify-between px-0.5">
           <div className="flex items-center gap-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#ea4e2c] text-[10px] font-extrabold">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#ea4e2c] text-[9px] font-extrabold">
               P
             </span>
-            <span className="text-xs font-extrabold tracking-tight">PilonMagic</span>
+            <span className="text-[11px] font-extrabold tracking-tight">PilonMagic</span>
           </div>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setLang((l) => (l === 'EN' ? 'FR' : 'EN'))}
-              className="rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[9px] font-mono-label font-bold text-orange-300 cursor-pointer"
+              className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[8px] font-mono-label font-bold text-orange-300 cursor-pointer"
               title="Toggle EN / FR localization"
             >
               {lang}
@@ -108,27 +106,23 @@ function PilonMagicScreen() {
 
         {tab === 'track' && (
           <>
-            {/* Search Box */}
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-[10px] text-slate-400">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 text-[9px] text-slate-400">
               <span className="flex items-center gap-1.5 truncate">
-                <Search className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>{lang === 'EN' ? 'Search VIN or Asset ID...' : 'Chercher NIV / Actif...'}</span>
+                <Search className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'EN' ? 'Search VIN or Asset...' : 'Chercher NIV / Actif...'}</span>
               </span>
-              <QrCode className="h-3.5 w-3.5 text-orange-400 shrink-0" aria-hidden="true" />
+              <QrCode className="h-3 w-3 text-orange-400 shrink-0" aria-hidden="true" />
             </div>
 
-            {/* Simulated Live GPS Map View */}
-            <div className="relative h-28 overflow-hidden rounded-2xl border border-white/10 bg-[#131926] p-2.5">
-              {/* Subtle map grid */}
+            <div className="relative h-21 overflow-hidden rounded-xl border border-white/10 bg-[#131926] p-2">
               <div
                 className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage:
                     'linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)',
-                  backgroundSize: '18px 18px',
+                  backgroundSize: '16px 16px',
                 }}
               />
-              {/* GPS Route Path SVG */}
               <svg viewBox="0 0 200 90" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 <path
                   d="M 22 68 Q 75 24, 118 48 T 176 26"
@@ -140,48 +134,44 @@ function PilonMagicScreen() {
                 <circle cx="176" cy="26" r="7" fill="rgba(234,78,44,0.3)" />
                 <circle cx="176" cy="26" r="3.5" fill="#ea4e2c" />
               </svg>
-              <div className="relative z-10 flex items-center justify-between text-[9px]">
-                <span className="rounded-md bg-black/65 px-2 py-0.5 font-mono-label text-slate-200 backdrop-blur-xs">
-                  21.522° N · 70.458° E
+              <div className="relative z-10 flex items-center justify-between text-[8px]">
+                <span className="rounded bg-black/65 px-1.5 py-0.5 font-mono-label text-slate-200 backdrop-blur-xs">
+                  21.52° N · 70.45° E
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-1.5 py-0.5 font-bold text-emerald-300">
-                  <Navigation className="h-2.5 w-2.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 font-bold text-emerald-300">
+                  <Navigation className="h-2 w-2" aria-hidden="true" />
                   42 km/h
                 </span>
               </div>
-              <div className="absolute bottom-2 left-2.5 z-10 rounded-md bg-black/65 px-2 py-0.5 text-[9px] text-slate-300">
+              <div className="absolute bottom-1.5 left-2 z-10 rounded bg-black/65 px-1.5 py-0.5 text-[8px] text-slate-300">
                 {lang === 'EN' ? 'Ahmedabad Sector 4' : 'Secteur 4 · En route'}
               </div>
             </div>
 
-            {/* Active Asset Coral Highlight Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#ff5e36] to-[#ea4e2c] p-3 text-white shadow-md">
-              <div className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-wider text-white/85">
+            <div className="rounded-xl bg-gradient-to-br from-[#ff5e36] to-[#ea4e2c] p-2.5 text-white shadow-md">
+              <div className="flex items-center justify-between text-[8px] font-semibold uppercase tracking-wider text-white/85">
                 <span>{lang === 'EN' ? 'Asset #PLN-4829' : 'Actif #PLN-4829'}</span>
-                <MapPin className="h-3 w-3" aria-hidden="true" />
+                <MapPin className="h-2.5 w-2.5" aria-hidden="true" />
               </div>
-              <div className="mt-0.5 text-sm font-extrabold">
+              <div className="mt-0.5 text-xs font-extrabold">
                 {lang === 'EN' ? 'Active Transit' : 'Transit Actif'}
               </div>
-              <div className="mt-1 flex items-center justify-between text-[10px] text-white/90">
+              <div className="mt-1 flex items-center justify-between text-[9px] text-white/90">
                 <span>VIN: 1HGCR2F8</span>
-                <span className="rounded bg-black/20 px-1.5 py-0.5 text-[9px] font-bold">
+                <span className="rounded bg-black/20 px-1.5 py-0.5 text-[8px] font-bold">
                   94% Bat
                 </span>
               </div>
             </div>
 
-            {/* Quick Action List */}
-            <div className="space-y-1.5 text-[10px]">
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
-                <span className="text-slate-300">
-                  {lang === 'EN' ? 'Ownership PDF' : 'Rapport PDF'}
-                </span>
-                <span className="inline-flex items-center gap-1 font-bold text-orange-300">
-                  <FileDown className="h-3 w-3" aria-hidden="true" />
-                  {lang === 'EN' ? 'Export' : 'Exporter'}
-                </span>
-              </div>
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-[9px]">
+              <span className="text-slate-300">
+                {lang === 'EN' ? 'Ownership PDF' : 'Rapport PDF'}
+              </span>
+              <span className="inline-flex items-center gap-1 font-bold text-orange-300">
+                <FileDown className="h-2.5 w-2.5" aria-hidden="true" />
+                {lang === 'EN' ? 'Export' : 'Exporter'}
+              </span>
             </div>
           </>
         )}
@@ -220,7 +210,9 @@ function PilonMagicScreen() {
             </div>
             <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 flex justify-between">
               <span className="text-slate-400">Localization</span>
-              <span className="font-bold text-white">{lang === 'EN' ? 'English (Active)' : 'Français (Actif)'}</span>
+              <span className="font-bold text-white">
+                {lang === 'EN' ? 'English (Active)' : 'Français (Actif)'}
+              </span>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 flex justify-between">
               <span className="text-slate-400">Last Sync</span>
@@ -230,11 +222,10 @@ function PilonMagicScreen() {
         )}
       </div>
 
-      {/* Bottom Tab Navigation */}
       <div className="mt-2 grid grid-cols-3 gap-1 rounded-2xl border border-white/10 bg-white/5 p-1 text-[9px] font-bold">
         {[
           { id: 'track', label: lang === 'EN' ? 'Track' : 'Carte', icon: MapPin },
-          { id: 'scan', label: lang === 'EN' ? 'Scan' : 'Scan', icon: ScanLine },
+          { id: 'scan', label: 'Scan', icon: ScanLine },
           { id: 'reports', label: lang === 'EN' ? 'Reports' : 'Rapports', icon: FileText },
         ].map((item) => {
           const Icon = item.icon;
@@ -264,29 +255,27 @@ function WeatherScreen() {
 
   return (
     <PhoneShell bgClass="bg-gradient-to-b from-[#0b1933] via-[#0e2245] to-[#081226] text-white">
-      <div className="flex min-h-0 flex-1 flex-col space-y-2.5">
+      <div className="flex min-h-0 flex-1 flex-col space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="flex items-center gap-1 text-[11px] font-bold text-sky-200">
+          <span className="flex items-center gap-1 text-[10px] font-bold text-sky-200">
             <MapPin className="h-3 w-3 text-sky-400" aria-hidden="true" />
             Ahmedabad, IN
           </span>
-          <span className="rounded-full bg-sky-400/20 px-2 py-0.5 text-[9px] font-mono-label text-sky-200">
+          <span className="rounded-full bg-sky-400/20 px-1.5 py-0.5 text-[8px] font-mono-label text-sky-200">
             GPS
           </span>
         </div>
 
         {tab === 'today' ? (
           <>
-            {/* Hero Temperature Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-sky-400/30 to-blue-600/30 border border-sky-300/20 p-3.5 text-center">
-              <CloudSun className="mx-auto h-9 w-9 text-amber-300" aria-hidden="true" />
-              <div className="mt-1 text-4xl font-extrabold tracking-tight">31°</div>
-              <div className="text-[11px] font-semibold text-sky-100">Clear Skies</div>
-              <div className="mt-0.5 text-[9px] text-sky-200/80">H: 34° · L: 23°</div>
+            <div className="rounded-2xl bg-gradient-to-br from-sky-400/30 to-blue-600/30 border border-sky-300/20 p-2.5 text-center">
+              <CloudSun className="mx-auto h-7 w-7 text-amber-300" aria-hidden="true" />
+              <div className="mt-0.5 text-3xl font-extrabold tracking-tight">31°</div>
+              <div className="text-[10px] font-semibold text-sky-100">Clear Skies</div>
+              <div className="text-[8px] text-sky-200/80">H: 34° · L: 23°</div>
             </div>
 
-            {/* Hourly Strip */}
-            <div className="grid grid-cols-4 gap-1 text-center text-[9px]">
+            <div className="grid grid-cols-4 gap-1 text-center text-[8px]">
               {[
                 ['Now', '31°'],
                 ['2PM', '33°'],
@@ -295,46 +284,45 @@ function WeatherScreen() {
               ].map(([hr, tmp], i) => (
                 <div
                   key={hr}
-                  className={`rounded-xl py-2 ${
+                  className={`rounded-lg py-1.5 ${
                     i === 0 ? 'bg-sky-500/30 border border-sky-400/40 font-bold' : 'bg-white/5'
                   }`}
                 >
                   <div className="text-sky-200/80">{hr}</div>
-                  <div className="mt-1 text-[11px] font-bold">{tmp}</div>
+                  <div className="mt-0.5 text-[10px] font-bold">{tmp}</div>
                 </div>
               ))}
             </div>
 
-            {/* 2x2 Atmospheric Grid */}
-            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-              <div className="rounded-xl bg-white/8 p-2.5">
-                <div className="flex items-center gap-1 text-[9px] text-sky-200/75">
-                  <Droplets className="h-3 w-3 text-sky-400" aria-hidden="true" /> Humidity
+            <div className="grid grid-cols-2 gap-1.5 text-[9px]">
+              <div className="rounded-xl bg-white/8 p-2">
+                <div className="flex items-center gap-1 text-[8px] text-sky-200/75">
+                  <Droplets className="h-2.5 w-2.5 text-sky-400" aria-hidden="true" /> Humidity
                 </div>
-                <div className="mt-1 text-xs font-extrabold">48%</div>
+                <div className="mt-0.5 text-[11px] font-extrabold">48%</div>
               </div>
-              <div className="rounded-xl bg-white/8 p-2.5">
-                <div className="flex items-center gap-1 text-[9px] text-sky-200/75">
-                  <Wind className="h-3 w-3 text-sky-400" aria-hidden="true" /> Wind
+              <div className="rounded-xl bg-white/8 p-2">
+                <div className="flex items-center gap-1 text-[8px] text-sky-200/75">
+                  <Wind className="h-2.5 w-2.5 text-sky-400" aria-hidden="true" /> Wind
                 </div>
-                <div className="mt-1 text-xs font-extrabold">12 km/h</div>
+                <div className="mt-0.5 text-[11px] font-extrabold">12 km/h</div>
               </div>
-              <div className="rounded-xl bg-white/8 p-2.5">
-                <div className="flex items-center gap-1 text-[9px] text-sky-200/75">
-                  <Sun className="h-3 w-3 text-amber-300" aria-hidden="true" /> UV Index
+              <div className="rounded-xl bg-white/8 p-2">
+                <div className="flex items-center gap-1 text-[8px] text-sky-200/75">
+                  <Sun className="h-2.5 w-2.5 text-amber-300" aria-hidden="true" /> UV Index
                 </div>
-                <div className="mt-1 text-xs font-extrabold">7 High</div>
+                <div className="mt-0.5 text-[11px] font-extrabold">7 High</div>
               </div>
-              <div className="rounded-xl bg-white/8 p-2.5">
-                <div className="text-[9px] text-sky-200/75">Air Quality</div>
-                <div className="mt-1 text-xs font-extrabold text-emerald-300">92 Good</div>
+              <div className="rounded-xl bg-white/8 p-2">
+                <div className="text-[8px] text-sky-200/75">Air Quality</div>
+                <div className="mt-0.5 text-[11px] font-extrabold text-emerald-300">92 Good</div>
               </div>
             </div>
           </>
         ) : (
-          <div className="flex-1 space-y-1.5 text-[10px]">
-            <div className="px-1 text-[9px] font-mono-label uppercase text-sky-300">
-              7-Day Extended Forecast
+          <div className="flex-1 space-y-1 text-[9px]">
+            <div className="px-1 text-[8px] font-mono-label uppercase text-sky-300">
+              7-Day Forecast
             </div>
             {[
               ['Mon', '32°', '23°', '85%'],
@@ -347,16 +335,16 @@ function WeatherScreen() {
             ].map(([day, hi, lo, bar]) => (
               <div
                 key={day}
-                className="flex items-center justify-between gap-2 rounded-xl bg-white/8 px-2.5 py-2"
+                className="flex items-center justify-between gap-2 rounded-lg bg-white/8 px-2 py-1.5"
               >
-                <span className="w-7 font-bold">{day}</span>
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                <span className="w-6 font-bold">{day}</span>
+                <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
                     style={{ width: bar }}
                   />
                 </div>
-                <span className="font-mono-label text-[9px] text-sky-200">
+                <span className="font-mono-label text-[8px] text-sky-200">
                   {lo}/{hi}
                 </span>
               </div>
@@ -365,7 +353,6 @@ function WeatherScreen() {
         )}
       </div>
 
-      {/* Bottom Tab Bar */}
       <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/8 p-1 text-[9px] font-bold">
         <button
           type="button"
@@ -397,24 +384,23 @@ function MiniSocialScreen() {
 
   return (
     <PhoneShell bgClass="bg-[#f8f9fc] text-[#131528]">
-      <div className="flex min-h-0 flex-1 flex-col space-y-2.5">
+      <div className="flex min-h-0 flex-1 flex-col space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-extrabold tracking-tight text-pink-600">
+          <span className="text-[11px] font-extrabold tracking-tight text-pink-600">
             MiniSocial
           </span>
-          <span className="rounded-full bg-pink-500/12 px-2 py-0.5 text-[8px] font-mono-label font-bold text-pink-600">
+          <span className="rounded-full bg-pink-500/12 px-1.5 py-0.5 text-[8px] font-mono-label font-bold text-pink-600">
             FIREBASE
           </span>
         </div>
 
         {tab === 'feed' ? (
           <>
-            {/* Stories Row */}
-            <div className="flex items-center gap-2 overflow-hidden px-0.5">
+            <div className="flex items-center gap-1.5 overflow-hidden px-0.5">
               {['You', 'Riya', 'Dev', 'Sam'].map((name, idx) => (
                 <div key={name} className="flex flex-col items-center gap-0.5">
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full border-2 text-[10px] font-bold ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-[9px] font-bold ${
                       idx === 0
                         ? 'border-pink-500 bg-pink-100 text-pink-700'
                         : 'border-violet-400 bg-violet-100 text-violet-700'
@@ -422,75 +408,73 @@ function MiniSocialScreen() {
                   >
                     {name[0]}
                   </span>
-                  <span className="text-[8px] font-medium text-slate-500">{name}</span>
+                  <span className="text-[7px] font-medium text-slate-500">{name}</span>
                 </div>
               ))}
             </div>
 
-            {/* Post Card */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-pink-600 text-[9px] font-bold text-white">
+            <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xs space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink-600 text-[8px] font-bold text-white">
                   GV
                 </span>
-                <div className="text-[10px] leading-tight">
+                <div className="text-[9px] leading-tight">
                   <div className="font-bold">Gautam Vaja</div>
-                  <div className="text-[8px] text-slate-400">2m ago · Ahmedabad</div>
+                  <div className="text-[7px] text-slate-400">2m ago · Ahmedabad</div>
                 </div>
               </div>
-              <div className="rounded-xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-600 p-3 text-[10px] font-medium leading-relaxed text-white">
+              <div className="rounded-lg bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-600 p-2.5 text-[9px] font-medium leading-snug text-white">
                 Shipped real-time Firestore streams &amp; Cloud Storage image uploads in Flutter!
               </div>
-              <div className="flex items-center justify-between text-[10px] text-slate-600">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between text-[9px] text-slate-600">
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => setLiked((v) => !v)}
                     className="inline-flex items-center gap-1 font-bold cursor-pointer"
                   >
                     <Heart
-                      className={`h-3.5 w-3.5 ${liked ? 'fill-pink-500 text-pink-500' : ''}`}
+                      className={`h-3 w-3 ${liked ? 'fill-pink-500 text-pink-500' : ''}`}
                       aria-hidden="true"
                     />
                     <span>{liked ? 129 : 128}</span>
                   </button>
                   <span className="inline-flex items-center gap-1">
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> 23
+                    <MessageCircle className="h-3 w-3" aria-hidden="true" /> 23
                   </span>
                 </div>
-                <Bookmark className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                <Bookmark className="h-3 w-3 text-slate-400" aria-hidden="true" />
               </div>
             </div>
 
-            {/* Secondary Comment Snippet */}
-            <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-[9px] text-slate-600">
-              <strong className="text-slate-900">@riya_ui:</strong> Clean animations &amp; fast Firestore sync!
+            <div className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[8px] text-slate-600">
+              <strong className="text-slate-900">@riya_ui:</strong> Clean animations &amp; fast sync!
             </div>
           </>
         ) : (
-          <div className="flex-1 space-y-2.5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-pink-600 text-sm font-extrabold text-white">
+          <div className="flex-1 space-y-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-2.5 text-center">
+              <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-pink-600 text-xs font-extrabold text-white">
                 GV
               </span>
-              <div className="mt-1.5 text-xs font-extrabold">Gautam Vaja</div>
-              <div className="text-[9px] text-slate-500">@gautam_vaja · Flutter Dev</div>
-              <div className="mt-2.5 grid grid-cols-3 gap-1 border-t border-slate-100 pt-2 text-[9px]">
+              <div className="mt-1 text-[11px] font-extrabold">Gautam Vaja</div>
+              <div className="text-[8px] text-slate-500">@gautam_vaja · Flutter Dev</div>
+              <div className="mt-2 grid grid-cols-3 gap-1 border-t border-slate-100 pt-1.5 text-[8px]">
                 <div>
-                  <div className="font-extrabold text-xs">12</div>
+                  <div className="font-extrabold text-[11px]">12</div>
                   <div className="text-slate-400">Posts</div>
                 </div>
                 <div>
-                  <div className="font-extrabold text-xs">340</div>
+                  <div className="font-extrabold text-[11px]">340</div>
                   <div className="text-slate-400">Followers</div>
                 </div>
                 <div>
-                  <div className="font-extrabold text-xs">180</div>
+                  <div className="font-extrabold text-[11px]">180</div>
                   <div className="text-slate-400">Following</div>
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-1">
               {[
                 'from-pink-500 to-rose-400',
                 'from-violet-500 to-indigo-500',
@@ -499,14 +483,13 @@ function MiniSocialScreen() {
                 'from-emerald-400 to-teal-500',
                 'from-fuchsia-500 to-pink-500',
               ].map((grad, idx) => (
-                <div key={idx} className={`h-14 rounded-lg bg-gradient-to-br ${grad}`} />
+                <div key={idx} className={`h-11 rounded-md bg-gradient-to-br ${grad}`} />
               ))}
             </div>
           </div>
         )}
       </div>
 
-      {/* Bottom Nav */}
       <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-white p-1 text-[9px] font-bold">
         <button
           type="button"
@@ -538,39 +521,39 @@ function ExpenseTrackerScreen() {
 
   return (
     <PhoneShell bgClass="bg-[#0c1412] text-white">
-      <div className="flex min-h-0 flex-1 flex-col space-y-2.5">
+      <div className="flex min-h-0 flex-1 flex-col space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-extrabold text-emerald-300">ExpenseFlow</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] text-slate-300">
+          <span className="text-[11px] font-extrabold text-emerald-300">ExpenseFlow</span>
+          <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[8px] text-slate-300">
             Oct 2026
           </span>
         </div>
 
         {tab === 'overview' ? (
           <>
-            <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-3">
-              <div className="text-[9px] uppercase tracking-wider text-emerald-100">
+            <div className="rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 p-2.5">
+              <div className="text-[8px] uppercase tracking-wider text-emerald-100">
                 Monthly Outflow
               </div>
-              <div className="mt-0.5 text-2xl font-extrabold">₹18,450</div>
-              <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-black/25">
+              <div className="mt-0.5 text-xl font-extrabold">₹18,450</div>
+              <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-black/25">
                 <div className="w-[34%] bg-white" />
                 <div className="w-[26%] bg-sky-300" />
                 <div className="w-[40%] bg-amber-300" />
               </div>
-              <div className="mt-1.5 flex justify-between text-[9px] text-emerald-50">
+              <div className="mt-1 flex justify-between text-[8px] text-emerald-50">
                 <span>Budget: ₹30,000</span>
                 <span className="font-bold">₹11,550 left</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 text-[9px]">
+            <div className="grid grid-cols-3 gap-1 text-[8px]">
               {[
                 ['Food', '₹6,200', 'bg-white'],
                 ['Travel', '₹4,800', 'bg-sky-300'],
                 ['Bills', '₹7,450', 'bg-amber-300'],
               ].map(([name, val, dot]) => (
-                <div key={name} className="rounded-xl bg-white/6 p-2">
+                <div key={name} className="rounded-lg bg-white/6 p-1.5">
                   <div className="flex items-center gap-1 text-slate-400">
                     <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
                     {name}
@@ -580,8 +563,8 @@ function ExpenseTrackerScreen() {
               ))}
             </div>
 
-            <div className="space-y-1.5 text-[10px]">
-              <div className="text-[9px] font-mono-label uppercase text-slate-400">
+            <div className="space-y-1 text-[9px]">
+              <div className="text-[8px] font-mono-label uppercase text-slate-400">
                 Recent Transactions
               </div>
               {[
@@ -591,11 +574,11 @@ function ExpenseTrackerScreen() {
               ].map(([title, meta, amt]) => (
                 <div
                   key={title}
-                  className="flex items-center justify-between rounded-xl bg-white/6 px-2.5 py-2"
+                  className="flex items-center justify-between rounded-lg bg-white/6 px-2 py-1.5"
                 >
                   <div>
                     <div className="font-bold leading-tight">{title}</div>
-                    <div className="text-[8px] text-slate-400">{meta}</div>
+                    <div className="text-[7px] text-slate-400">{meta}</div>
                   </div>
                   <span className="font-mono-label font-bold text-rose-300">{amt}</span>
                 </div>
@@ -603,20 +586,20 @@ function ExpenseTrackerScreen() {
             </div>
           </>
         ) : (
-          <div className="flex flex-1 flex-col justify-between space-y-2.5 text-[10px]">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-center">
-              <div className="text-[9px] uppercase text-slate-400">Amount</div>
-              <div className="mt-1 text-3xl font-extrabold text-emerald-300">₹ 450</div>
+          <div className="flex flex-1 flex-col justify-between space-y-2 text-[9px]">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center">
+              <div className="text-[8px] uppercase text-slate-400">Amount</div>
+              <div className="mt-0.5 text-2xl font-extrabold text-emerald-300">₹ 450</div>
             </div>
             <div>
-              <div className="mb-1.5 text-[9px] uppercase text-slate-400">Category</div>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="mb-1 text-[8px] uppercase text-slate-400">Category</div>
+              <div className="grid grid-cols-3 gap-1">
                 {(['Food', 'Travel', 'Bills'] as const).map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCat(cat)}
-                    className={`rounded-xl py-2 font-bold cursor-pointer ${
+                    className={`rounded-lg py-1.5 font-bold cursor-pointer ${
                       selectedCat === cat
                         ? 'bg-emerald-500 text-black'
                         : 'bg-white/8 text-slate-300'
@@ -627,14 +610,14 @@ function ExpenseTrackerScreen() {
                 ))}
               </div>
             </div>
-            <div className="rounded-xl bg-white/6 px-3 py-2 flex justify-between text-slate-300">
+            <div className="rounded-lg bg-white/6 px-2.5 py-1.5 flex justify-between text-slate-300">
               <span>Note</span>
               <span className="font-semibold text-white">{selectedCat} expense</span>
             </div>
             <button
               type="button"
               onClick={() => setTab('overview')}
-              className="w-full rounded-xl bg-emerald-400 py-2.5 font-extrabold text-black cursor-pointer"
+              className="w-full rounded-xl bg-emerald-400 py-2 font-extrabold text-black cursor-pointer"
             >
               Save Transaction
             </button>
@@ -642,7 +625,6 @@ function ExpenseTrackerScreen() {
         )}
       </div>
 
-      {/* Bottom Tab Bar */}
       <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/6 p-1 text-[9px] font-bold">
         <button
           type="button"
@@ -692,46 +674,46 @@ function SmartAttendanceScreen() {
 
   return (
     <PhoneShell bgClass="bg-[#12100a] text-white">
-      <div className="flex min-h-0 flex-1 flex-col space-y-2.5">
+      <div className="flex min-h-0 flex-1 flex-col space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-extrabold text-amber-300">SmartAttend</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[8px] font-mono-label text-amber-300">
+          <span className="text-[11px] font-extrabold text-amber-300">SmartAttend</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[8px] font-mono-label text-amber-300">
             <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" /> SQLITE
           </span>
         </div>
 
         {tab === 'roster' ? (
           <>
-            <div className="grid grid-cols-3 gap-1.5 text-center text-[9px]">
-              <div className="rounded-xl bg-white/8 p-2">
+            <div className="grid grid-cols-3 gap-1 text-center text-[8px]">
+              <div className="rounded-lg bg-white/8 p-1.5">
                 <div className="text-slate-400">Roster</div>
-                <div className="mt-0.5 text-sm font-extrabold">{roster.length}</div>
+                <div className="mt-0.5 text-xs font-extrabold">{roster.length}</div>
               </div>
-              <div className="rounded-xl bg-emerald-500/15 p-2 text-emerald-300">
+              <div className="rounded-lg bg-emerald-500/15 p-1.5 text-emerald-300">
                 <div>Present</div>
-                <div className="mt-0.5 text-sm font-extrabold">{presentCount}</div>
+                <div className="mt-0.5 text-xs font-extrabold">{presentCount}</div>
               </div>
-              <div className="rounded-xl bg-amber-500/15 p-2 text-amber-300">
+              <div className="rounded-lg bg-amber-500/15 p-1.5 text-amber-300">
                 <div>Mode</div>
-                <div className="mt-0.5 text-[10px] font-extrabold">Offline</div>
+                <div className="mt-0.5 text-[9px] font-extrabold">Offline</div>
               </div>
             </div>
 
-            <div className="space-y-1.5 text-[10px]">
-              <div className="text-[9px] text-slate-400">Tap student status to toggle:</div>
+            <div className="space-y-1 text-[9px]">
+              <div className="text-[8px] text-slate-400">Tap student status to toggle:</div>
               {roster.map((student) => (
                 <button
                   key={student.roll}
                   type="button"
                   onClick={() => cycleStatus(student.roll)}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-left transition-colors hover:border-amber-400/40 cursor-pointer"
+                  className="flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-left transition-colors hover:border-amber-400/40 cursor-pointer"
                 >
                   <div>
-                    <div className="font-bold text-white">{student.name}</div>
-                    <div className="text-[8px] font-mono-label text-slate-400">{student.roll}</div>
+                    <div className="font-bold text-white leading-tight">{student.name}</div>
+                    <div className="text-[7px] font-mono-label text-slate-400">{student.roll}</div>
                   </div>
                   <span
-                    className={`rounded-md px-2 py-0.5 text-[9px] font-bold ${
+                    className={`rounded px-1.5 py-0.5 text-[8px] font-bold ${
                       student.status === 'Present'
                         ? 'bg-emerald-500/20 text-emerald-300'
                         : student.status === 'Late'
@@ -746,21 +728,21 @@ function SmartAttendanceScreen() {
             </div>
           </>
         ) : (
-          <div className="flex-1 space-y-2.5 text-[10px]">
-            <div className="rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-500/20 border border-amber-400/30 p-3.5 text-center">
-              <div className="text-[9px] uppercase text-amber-200">Attendance Rate</div>
-              <div className="mt-1 text-3xl font-extrabold text-amber-300">
+          <div className="flex-1 space-y-2 text-[9px]">
+            <div className="rounded-xl bg-gradient-to-br from-amber-500/25 to-orange-500/20 border border-amber-400/30 p-3 text-center">
+              <div className="text-[8px] uppercase text-amber-200">Attendance Rate</div>
+              <div className="mt-0.5 text-2xl font-extrabold text-amber-300">
                 {Math.round((presentCount / roster.length) * 100)}%
               </div>
-              <div className="mt-1 text-[9px] text-slate-300">Stored locally via sqflite</div>
+              <div className="mt-0.5 text-[8px] text-slate-300">Stored locally via sqflite</div>
             </div>
-            <div className="rounded-xl bg-white/6 p-2.5 flex justify-between">
+            <div className="rounded-lg bg-white/6 p-2 flex justify-between">
               <span className="text-slate-400">SQLite Audit</span>
               <span className="inline-flex items-center gap-1 text-emerald-300 font-bold">
                 <Check className="h-3 w-3" aria-hidden="true" /> Verified
               </span>
             </div>
-            <div className="rounded-xl bg-white/6 p-2.5 flex justify-between">
+            <div className="rounded-lg bg-white/6 p-2 flex justify-between">
               <span className="text-slate-400">CSV Export</span>
               <span className="font-bold text-amber-300">Ready</span>
             </div>
@@ -768,7 +750,6 @@ function SmartAttendanceScreen() {
         )}
       </div>
 
-      {/* Bottom Tab Bar */}
       <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/6 p-1 text-[9px] font-bold">
         <button
           type="button"
@@ -811,6 +792,55 @@ function renderMobileScreen(projectId: string) {
 
 export default function MobileAppsShowcase({ onSelectProject }: MobileAppsShowcaseProps) {
   const mobileProjects = PROJECTS.filter((p) => p.id !== 'ai-assistant');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // 11. Desktop sticky phone follows the project card currently being read
+  useEffect(() => {
+    const cards = cardRefs.current.filter((el): el is HTMLElement => el !== null);
+    if (cards.length === 0) return;
+
+    let rafId = 0;
+
+    const pickClosestCard = () => {
+      rafId = 0;
+      const midY = window.innerHeight * 0.45;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+
+      for (let i = 0; i < cards.length; i++) {
+        const rect = cards[i].getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - midY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      setActiveIndex(bestIdx);
+    };
+
+    const observer = new IntersectionObserver(
+      () => {
+        if (!rafId) rafId = requestAnimationFrame(pickClosestCard);
+      },
+      { threshold: [0.2, 0.5, 0.8] }
+    );
+
+    cards.forEach((c) => observer.observe(c));
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(pickClosestCard);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const activeProject = mobileProjects[activeIndex] || mobileProjects[0];
 
   return (
     <section id="projects" className="py-14 sm:py-20 lg:py-24 border-t border-[var(--border-subtle)]">
@@ -831,119 +861,161 @@ export default function MobileAppsShowcase({ onSelectProject }: MobileAppsShowca
           </p>
         </ScrollReveal>
 
-        {/* Stacked App Rows */}
-        <div className="space-y-10">
-          {mobileProjects.map((project, index) => {
-            const wash = WASH_CLASSES[index % WASH_CLASSES.length];
-            const indexLabel = `0${index + 1}`;
+        {/* Desktop 2-Column Sticky Showcase + Mobile Inline Fallback */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left Column: Stacked Project Cards */}
+          <div className="space-y-8 lg:col-span-8">
+            {mobileProjects.map((project, index) => {
+              const wash = WASH_CLASSES[index % WASH_CLASSES.length];
+              const indexLabel = `0${index + 1}`;
+              const isCurrent = index === activeIndex;
 
-            return (
-              <ScrollReveal key={project.id}>
-                <article className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
-                  {/* Project Info Card */}
-                  <div
-                    className={`surface-card ${wash} min-w-0 rounded-3xl p-5 sm:p-8 lg:col-span-8 space-y-4`}
+              return (
+                <ScrollReveal key={project.id} delay={index * 60}>
+                  <article
+                    ref={(el) => {
+                      cardRefs.current[index] = el;
+                    }}
+                    className="space-y-6"
                   >
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                      <span className="font-mono-label font-bold text-[var(--text-muted)]">
-                        {indexLabel}
-                      </span>
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[10px] font-mono-label font-bold uppercase tracking-wider text-white"
-                        style={{
-                          backgroundColor:
-                            project.accentColor === '#C6FF5E' ? '#059669' : project.accentColor,
-                        }}
-                      >
-                        {project.badge}
-                      </span>
-                      <span className="text-[11px] font-medium text-[var(--text-muted)]">
-                        Android &amp; iOS
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                        {project.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {project.longDescription}
-                    </p>
-
-                    <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
-                      {project.features.slice(0, 4).map((feature) => (
-                        <li key={feature} className="flex items-start gap-2">
-                          <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-coral-text)]"
-                            aria-hidden="true"
-                          />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Tech Chips */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
-                        >
-                          {tech}
+                    <div
+                      className={`surface-card spotlight-card ${wash} min-w-0 rounded-3xl p-5 sm:p-8 space-y-4 transition-all duration-300 ${
+                        isCurrent ? 'lg:ring-1 lg:ring-[var(--border-strong)]' : ''
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                        <span className="font-mono-label font-bold text-[var(--text-muted)]">
+                          {indexLabel}
                         </span>
-                      ))}
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-mono-label font-bold uppercase tracking-wider text-white"
+                          style={{
+                            backgroundColor:
+                              project.accentColor === '#C6FF5E' ? '#059669' : project.accentColor,
+                          }}
+                        >
+                          {project.badge}
+                        </span>
+                        <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                          Android &amp; iOS
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                          {project.title}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                          {project.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {project.longDescription}
+                      </p>
+
+                      <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+                        {project.features.slice(0, 4).map((feature) => (
+                          <li key={feature} className="flex items-start gap-2">
+                            <CheckCircle2
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-coral-text)]"
+                              aria-hidden="true"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="magnetic-btn inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--bg-surface)] hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Inspect App &amp; Specs</span>
+                        </button>
+
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-bold text-[var(--text-primary)] transition-all hover:-translate-y-0.5 hover:border-[var(--text-primary)] no-underline"
+                        >
+                          <span>GitHub Source</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
                     </div>
 
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    {/* Inline Phone on Mobile/Tablet (< lg) */}
+                    <div className="flex flex-col items-center lg:hidden">
+                      <div className="w-full max-w-[228px]">
+                        {renderMobileScreen(project.id)}
+                      </div>
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--bg-surface)] transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                        className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent-coral-text)] cursor-pointer"
                       >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Inspect App &amp; Specs</span>
+                        <span>Tap tabs inside screen · View case study</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                       </button>
-
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-bold text-[var(--text-primary)] transition-all hover:-translate-y-0.5 hover:border-[var(--text-primary)] no-underline"
-                      >
-                        <span>GitHub Source</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
                     </div>
-                  </div>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
+          </div>
 
-                  {/* Interactive Tall Mobile App Screen */}
-                  <div className="lg:col-span-4 flex flex-col items-center">
-                    <motion.div
-                      whileHover={{ y: -4 }}
-                      transition={{ duration: 0.25 }}
-                      className="scroll-phone-parallax w-full max-w-[266px]"
-                    >
-                      {renderMobileScreen(project.id)}
-                    </motion.div>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent-coral-text)] cursor-pointer"
-                    >
-                      <span>Tap tabs inside screen · View case study</span>
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              </ScrollReveal>
-            );
-          })}
+          {/* 11. Desktop Sticky Side Phone synchronized to active project card */}
+          <div className="hidden lg:flex lg:col-span-4 lg:sticky lg:top-20 flex-col items-center">
+            <div key={activeProject.id} className="phone-screen-enter w-full max-w-[228px]">
+              {renderMobileScreen(activeProject.id)}
+            </div>
+
+            {/* Project Switcher Dots + Active Title */}
+            <div className="mt-4 flex flex-col items-center gap-2 text-center">
+              <div className="flex items-center gap-1.5" role="group" aria-label="Active mobile app preview">
+                {mobileProjects.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show ${p.title} screen`}
+                    aria-pressed={idx === activeIndex}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      idx === activeIndex
+                        ? 'w-6 bg-[var(--accent-coral)]'
+                        : 'w-2 bg-[var(--border-strong)] hover:bg-[var(--text-muted)]'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectProject(activeProject)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-coral-text)] cursor-pointer"
+              >
+                <span>{activeProject.title}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                Syncs as you scroll · Tap tabs inside phone
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

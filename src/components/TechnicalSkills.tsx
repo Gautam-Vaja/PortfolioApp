@@ -1,10 +1,15 @@
-import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SKILL_CATEGORIES } from '../data/portfolio-data';
 import { ScrollReveal } from './ui/MotionPrimitives';
 
+const ALL_SKILLS = SKILL_CATEGORIES.flatMap((c) => c.skills.map((s) => s.name));
+const MARQUEE_ROW_A = ALL_SKILLS.slice(0, Math.ceil(ALL_SKILLS.length / 2));
+const MARQUEE_ROW_B = ALL_SKILLS.slice(Math.ceil(ALL_SKILLS.length / 2));
+
 export default function TechnicalSkills() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState<string>('all');
+  const [offscreen, setOffscreen] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<{
     categoryId: string;
     name: string;
@@ -12,6 +17,23 @@ export default function TechnicalSkills() {
     description: string;
   } | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Pause skills marquee when off-screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setOffscreen(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const tabs = [
     { id: 'all', label: 'All' },
@@ -45,7 +67,11 @@ export default function TechnicalSkills() {
   };
 
   return (
-    <section id="skills" className="py-14 sm:py-20 lg:py-24 border-t border-[var(--border-subtle)]">
+    <section
+      ref={sectionRef}
+      id="skills"
+      className="py-14 sm:py-20 lg:py-24 border-t border-[var(--border-subtle)]"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
         {/* Section Header */}
         <ScrollReveal className="max-w-2xl space-y-2">
@@ -62,6 +88,43 @@ export default function TechnicalSkills() {
             Filter by domain or select any skill pill to inspect proficiency and real project usage.
           </p>
         </ScrollReveal>
+
+        {/* 12. Dual-Row Opposite-Direction Skills Marquee (pauses on hover & off-screen) */}
+        <div
+          className="ticker-container surface-card overflow-hidden rounded-2xl py-3.5"
+          data-offscreen={offscreen ? 'true' : 'false'}
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+          }}
+          aria-hidden="true"
+        >
+          <div className="ticker-track-left">
+            {[...MARQUEE_ROW_A, ...MARQUEE_ROW_A].map((skill, idx) => (
+              <span
+                key={`sa-${idx}`}
+                className="mx-1.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-bold text-[var(--text-primary)]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-coral)]" />
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          <div className="ticker-track-right mt-2">
+            {[...MARQUEE_ROW_B, ...MARQUEE_ROW_B].map((skill, idx) => (
+              <span
+                key={`sb-${idx}`}
+                className="mx-1.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Single-Row Scrollable Tablist */}
         <div
@@ -106,14 +169,14 @@ export default function TechnicalSkills() {
           tabIndex={0}
           className="space-y-6"
         >
-          {visibleCategories.map((category) => {
+          {visibleCategories.map((category, cIdx) => {
             const activeInCategory =
               selectedSkill && selectedSkill.categoryId === category.id
                 ? selectedSkill
                 : null;
 
             return (
-              <ScrollReveal key={category.id} yOffset={12} className="space-y-2.5">
+              <ScrollReveal key={category.id} delay={cIdx * 60} className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <h3 className="text-[11px] font-mono-label font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     {category.title}
@@ -128,11 +191,9 @@ export default function TechnicalSkills() {
                     const isPicked = activeInCategory?.name === skill.name;
 
                     return (
-                      <motion.button
+                      <button
                         key={skill.name}
                         type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.97 }}
                         onClick={() =>
                           setSelectedSkill(
                             isPicked
@@ -146,7 +207,7 @@ export default function TechnicalSkills() {
                           )
                         }
                         aria-expanded={isPicked}
-                        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
                           isPicked
                             ? 'border-[var(--accent-coral)] bg-[var(--accent-coral-soft)] text-[var(--accent-coral-text)] shadow-xs'
                             : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
@@ -162,35 +223,27 @@ export default function TechnicalSkills() {
                         <span className="text-[10px] font-mono-label text-[var(--text-muted)]">
                           {skill.level}
                         </span>
-                      </motion.button>
+                      </button>
                     );
                   })}
                 </div>
 
-                <AnimatePresence>
-                  {activeInCategory && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.2 }}
-                      className="surface-card rounded-2xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2"
-                    >
-                      <div>
-                        <strong className="text-[var(--text-primary)]">
-                          {activeInCategory.name}
-                        </strong>
-                        <span className="mx-2 text-[var(--text-muted)]">—</span>
-                        <span className="text-[var(--text-secondary)]">
-                          {activeInCategory.description}
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-[var(--accent-coral-soft)] px-2.5 py-0.5 text-[10px] font-mono-label font-bold text-[var(--accent-coral-text)]">
-                        {activeInCategory.level}
+                {activeInCategory && (
+                  <div className="surface-card rounded-2xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <strong className="text-[var(--text-primary)]">
+                        {activeInCategory.name}
+                      </strong>
+                      <span className="mx-2 text-[var(--text-muted)]">—</span>
+                      <span className="text-[var(--text-secondary)]">
+                        {activeInCategory.description}
                       </span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                    <span className="rounded-full bg-[var(--accent-coral-soft)] px-2.5 py-0.5 text-[10px] font-mono-label font-bold text-[var(--accent-coral-text)]">
+                      {activeInCategory.level}
+                    </span>
+                  </div>
+                )}
               </ScrollReveal>
             );
           })}

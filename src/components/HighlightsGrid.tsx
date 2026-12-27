@@ -1,6 +1,5 @@
 import React from 'react';
 import { Award, Rocket, Sparkles, Smartphone } from 'lucide-react';
-import { motion } from 'motion/react';
 import { HIGHLIGHTS_DATA } from '../data/portfolio-data';
 import { ScrollReveal, StaggerGrid, StaggerCard } from './ui/MotionPrimitives';
 
@@ -10,7 +9,6 @@ export default function HighlightsGrid() {
   return (
     <section id="highlights" className="py-14 sm:py-20 border-t border-[var(--border-subtle)]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
-        {/* Section Header */}
         <ScrollReveal className="max-w-2xl space-y-2">
           <p className="text-xs font-mono-label font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
             06 / Milestones &amp; Proof
@@ -23,16 +21,13 @@ export default function HighlightsGrid() {
           </h2>
         </ScrollReveal>
 
-        {/* 4-Column Bento Grid */}
-        <StaggerGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid staggerMs={60} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {HIGHLIGHTS_DATA.map((item, idx) => {
             const Icon = ICONS[idx % ICONS.length];
             return (
               <StaggerCard key={item.title} className="flex">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className={`surface-card ${item.washClass} flex w-full flex-col space-y-3 rounded-2xl p-5`}
+                <div
+                  className={`surface-card spotlight-card ${item.washClass} flex w-full flex-col space-y-3 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1`}
                 >
                   <div
                     className="inline-flex h-9 w-9 items-center justify-center rounded-xl"
@@ -54,7 +49,7 @@ export default function HighlightsGrid() {
                       {item.subtitle}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               </StaggerCard>
             );
           })}

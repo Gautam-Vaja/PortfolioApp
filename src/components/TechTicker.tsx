@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
 const ROW_ONE = [
@@ -30,16 +30,37 @@ const ROW_TWO = [
 ];
 
 export default function TechTicker() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
+
+  // Pause looping marquee when off screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setOffscreen(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Technology stack overview"
       className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-5"
     >
       <div
         className="ticker-container relative overflow-hidden"
         data-paused={paused ? 'true' : 'false'}
+        data-offscreen={offscreen ? 'true' : 'false'}
         style={{
           maskImage:
             'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
@@ -47,7 +68,7 @@ export default function TechTicker() {
             'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
         }}
       >
-        {/* Row 1: Primary Flutter & Mobile Stack */}
+        {/* Row 1: Leftward */}
         <div className="ticker-track-left" aria-hidden="true">
           {[...ROW_ONE, ...ROW_ONE].map((item, idx) => (
             <span
@@ -60,7 +81,7 @@ export default function TechTicker() {
           ))}
         </div>
 
-        {/* Row 2: Languages, IDEs & Tooling */}
+        {/* Row 2: Rightward */}
         <div className="ticker-track-right mt-2" aria-hidden="true">
           {[...ROW_TWO, ...ROW_TWO].map((item, idx) => (
             <span
@@ -74,7 +95,7 @@ export default function TechTicker() {
         </div>
       </div>
 
-      {/* Accessible Pause/Play control for WCAG 2.2.2 */}
+      {/* Accessible Pause/Play control */}
       <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between px-4 sm:px-6">
         <p className="visually-hidden">
           Technologies used: {ROW_ONE.join(', ')}, {ROW_TWO.join(', ')}.

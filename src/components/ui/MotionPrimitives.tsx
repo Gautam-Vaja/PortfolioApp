@@ -1,86 +1,138 @@
-import React from 'react';
-import { motion, type HTMLMotionProps } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-interface ScrollRevealProps extends HTMLMotionProps<'div'> {
+interface ScrollRevealProps {
   delay?: number;
-  yOffset?: number;
+  className?: string;
   children: React.ReactNode;
 }
 
 export function ScrollReveal({
   delay = 0,
-  yOffset = 20,
-  className,
+  className = '',
   children,
-  ...rest
 }: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRevealed(true);
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      setRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            setRevealed(true);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.04, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
-      className={className}
-      {...rest}
+    <div
+      ref={ref}
+      data-revealed={revealed ? 'true' : 'false'}
+      style={{ '--reveal-delay': `${delay}ms` } as React.CSSProperties}
+      className={`reveal-item ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-interface StaggerGridProps extends HTMLMotionProps<'div'> {
-  stagger?: number;
+interface StaggerGridProps {
+  staggerMs?: number;
+  className?: string;
   children: React.ReactNode;
 }
 
 export function StaggerGrid({
-  stagger = 0.06,
-  className,
+  staggerMs = 60,
+  className = '',
   children,
-  ...rest
 }: StaggerGridProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRevealed(true);
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      setRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            setRevealed(true);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.04, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const childArray = React.Children.toArray(children);
+
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: stagger,
-          },
-        },
-      }}
-      className={className}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      {childArray.map((child, idx) => {
+        if (!React.isValidElement<{ className?: string; style?: React.CSSProperties }>(child)) {
+          return child;
+        }
+        return React.cloneElement(child, {
+          'data-revealed': revealed ? 'true' : 'false',
+          className: `reveal-item ${child.props.className || ''}`.trim(),
+          style: {
+            ...child.props.style,
+            '--reveal-delay': `${idx * staggerMs}ms`,
+          } as React.CSSProperties,
+        } as React.Attributes & Record<string, unknown>);
+      })}
+    </div>
   );
 }
 
-interface StaggerCardProps extends HTMLMotionProps<'div'> {
+interface StaggerCardProps {
+  className?: string;
+  style?: React.CSSProperties;
   children: React.ReactNode;
 }
 
-export function StaggerCard({ className, children, ...rest }: StaggerCardProps) {
+export function StaggerCard({ className = '', style, children, ...rest }: StaggerCardProps) {
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 18 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, ease: EASE_OUT_EXPO },
-        },
-      }}
-      className={className}
-      {...rest}
-    >
+    <div className={className} style={style} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -10,7 +10,6 @@ import {
   Code2,
   CheckCircle2,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data/portfolio-data';
 import { ScrollReveal, StaggerGrid, StaggerCard } from './ui/MotionPrimitives';
 
@@ -76,9 +75,8 @@ export default function AboutBento() {
 
         {/* Row 1: Editorial Bio + Profile Quick-Spec Card */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left Bio Card */}
           <ScrollReveal className="lg:col-span-7 flex">
-            <div className="surface-card wash-coral rounded-3xl p-5 sm:p-8 flex w-full flex-col justify-between space-y-4">
+            <div className="surface-card spotlight-card wash-coral rounded-3xl p-5 sm:p-8 flex w-full flex-col justify-between space-y-4">
               <div className="space-y-4">
                 <span className="inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-mono-label font-semibold text-[var(--accent-coral-text)]">
                   ENGINEERING PHILOSOPHY
@@ -96,9 +94,8 @@ export default function AboutBento() {
             </div>
           </ScrollReveal>
 
-          {/* Right Profile Spec Table Card */}
-          <ScrollReveal delay={0.08} className="lg:col-span-5 flex">
-            <div className="surface-card rounded-3xl p-5 sm:p-7 flex w-full flex-col justify-between">
+          <ScrollReveal delay={60} className="lg:col-span-5 flex">
+            <div className="surface-card spotlight-card rounded-3xl p-5 sm:p-7 flex w-full flex-col justify-between">
               <div className="flex items-center gap-3.5 border-b border-[var(--border-subtle)] pb-4">
                 <img
                   src="/assets/avatar_clean.jpg"
@@ -169,15 +166,13 @@ export default function AboutBento() {
         </div>
 
         {/* Row 2: 4 Feature Pillar Cards */}
-        <StaggerGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid staggerMs={60} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <StaggerCard key={pillar.title} className="flex">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className={`surface-card ${pillar.wash} flex w-full flex-col justify-between space-y-4 rounded-2xl p-5`}
+                <div
+                  className={`surface-card spotlight-card ${pillar.wash} flex w-full flex-col justify-between space-y-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1`}
                 >
                   <div className="space-y-2.5">
                     <div className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${pillar.iconBg}`}>
@@ -201,7 +196,7 @@ export default function AboutBento() {
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </StaggerCard>
             );
           })}
@@ -209,9 +204,8 @@ export default function AboutBento() {
 
         {/* Row 3: Workflow Strip + Architecture Hub */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* 5-Step Process Strip */}
           <ScrollReveal className="lg:col-span-6 flex">
-            <div className="surface-card flex w-full flex-col justify-between rounded-3xl p-5 sm:p-6">
+            <div className="surface-card spotlight-card flex w-full flex-col justify-between rounded-3xl p-5 sm:p-6">
               <div>
                 <p className="text-[11px] font-mono-label font-semibold uppercase tracking-wider text-[var(--accent-coral-text)]">
                   Delivery Cadence
@@ -223,11 +217,9 @@ export default function AboutBento() {
 
               <ol className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                 {WORKFLOW_STEPS.map((step, idx) => (
-                  <motion.li
+                  <li
                     key={step.num}
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.18 }}
-                    className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 ${
+                    className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 transition-transform duration-200 hover:-translate-y-0.5 ${
                       idx === WORKFLOW_STEPS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
@@ -240,16 +232,14 @@ export default function AboutBento() {
                     <div className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
                       {step.sub}
                     </div>
-                  </motion.li>
+                  </li>
                 ))}
               </ol>
             </div>
           </ScrollReveal>
 
-          {/* Hub & Architecture Summary Card */}
-          <ScrollReveal delay={0.08} className="lg:col-span-6 flex">
-            <div className="surface-card wash-amber flex w-full flex-col items-center gap-6 rounded-3xl p-5 sm:flex-row sm:p-6">
-              {/* Compact Core Hub Diagram */}
+          <ScrollReveal delay={60} className="lg:col-span-6 flex">
+            <div className="surface-card spotlight-card wash-amber flex w-full flex-col items-center gap-6 rounded-3xl p-5 sm:flex-row sm:p-6">
               <div className="relative flex h-40 w-44 shrink-0 items-center justify-center" aria-hidden="true">
                 <div className="pulse-ring-slow absolute h-28 w-28 rounded-full border border-dashed border-[var(--border-strong)]" />
                 <div className="z-10 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--text-primary)] text-xs font-extrabold text-[var(--bg-surface)] shadow-md">

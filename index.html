@@ -1,44 +1,61 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f7fb">
     <script>
-      try {
-        var savedTheme = localStorage.getItem('gv-color-scheme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
-          document.documentElement.dataset.theme = savedTheme;
-        } else {
-          document.querySelector('meta[name="color-scheme"]').content = 'light';
-          document.documentElement.dataset.theme = 'light';
+      (function () {
+        var activeTheme = 'light';
+        try {
+          var savedTheme = localStorage.getItem('gv-color-scheme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            activeTheme = savedTheme;
+          }
+        } catch (e) {
+          activeTheme = 'light';
         }
-      } catch (e) {
-        document.documentElement.dataset.theme = 'light';
-      }
+        var colorMeta = document.querySelector('meta[name="color-scheme"]');
+        if (colorMeta) {
+          colorMeta.setAttribute('content', activeTheme);
+        }
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', activeTheme === 'dark' ? '#0a0c13' : '#f6f7fb');
+        }
+        document.documentElement.dataset.theme = activeTheme;
+      })();
     </script>
-    <title>Gautam Vaja | Flutter Developer & Mobile Application Engineer</title>
+
+    <title>Gautam Vaja | Flutter Developer &amp; Mobile Application Engineer</title>
     <meta
       name="description"
       content="Portfolio of Gautam Vaja, a Flutter Developer and Mobile Application Engineer building responsive cross-platform mobile apps with Flutter, Dart, Firebase, SQLite, and Gemini AI."
-    />
-    <meta property="og:title" content="Gautam Vaja | Flutter Developer & Mobile Application Engineer" />
+    >
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131528'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23ffffff'%3EGV%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23ea4e2c'/%3E%3C/svg%3E"
+    >
+
+    <meta property="og:title" content="Gautam Vaja | Flutter Developer &amp; Mobile Application Engineer">
     <meta
       property="og:description"
       content="Portfolio of Gautam Vaja — cross-platform mobile apps from UI design to deployment."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f7f8fc" />
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/assets/avatar_clean.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="/assets/avatar_clean.jpg">
 
-    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif (italic accents), JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts: Plus Jakarta Sans, Bricolage Grotesque (variable wght+wdth), Instrument Serif, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
-    />
+    >
   </head>
   <body class="antialiased">
     <div id="root"></div>
