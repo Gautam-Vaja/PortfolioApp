@@ -1,6 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, Printer, Mail, MapPin, Phone } from 'lucide-react';
-import { PERSONAL_INFO, PROJECTS, SKILL_CATEGORIES, EXPERIENCE_DATA, EDUCATION_DATA } from '../data/portfolio-data';
+import {
+  PERSONAL_INFO,
+  PROJECTS,
+  SKILL_CATEGORIES,
+  EXPERIENCE_DATA,
+  EDUCATION_DATA,
+} from '../data/portfolio-data';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,230 +14,252 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     if (isOpen) {
-      setMounted(true);
-    } else {
-      const timer = setTimeout(() => setMounted(false), 220);
-      return () => clearTimeout(timer);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
     }
   }, [isOpen]);
 
+  // Fallback light dismiss where dialog[closedby] is not natively supported
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const dialog = dialogRef.current;
+    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+
+    let pressedOutside = false;
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
-  if (!mounted && !isOpen) return null;
+    const onDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) {
+        dialog.close();
+      }
+    };
 
-  const handlePrint = () => {
-    window.print();
-  };
+    dialog.addEventListener('pointerdown', onDown);
+    dialog.addEventListener('pointerup', onUp);
+    return () => {
+      dialog.removeEventListener('pointerdown', onDown);
+      dialog.removeEventListener('pointerup', onUp);
+    };
+  }, []);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: 'any' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
       aria-labelledby="resume-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+      onClose={onClose}
+      className="portfolio-dialog"
     >
-      {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className={`fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity duration-200 ${
-          isOpen ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-
-      {/* Modal Dialog */}
-      <div
-        className={`relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#35D5FF]/20 bg-[#0B1B32] text-[#F4F8FF] shadow-2xl transition-all duration-200 transform ${
-          isOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-2'
-        }`}
-      >
-        {/* Top Control Bar */}
-        <div className="flex items-center justify-between border-b border-[#35D5FF]/10 bg-[#07152B] px-6 py-3.5">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#A8B8D0]">
-              Curriculum Vitae
-            </span>
-            <span className="text-xs text-slate-500">·</span>
-            <span className="text-xs font-mono text-[#35D5FF]">
-              {PERSONAL_INFO.name}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#35D5FF]/30 bg-[#07152B] px-3.5 py-1.5 text-xs font-medium text-[#F4F8FF] transition-colors hover:border-[#00A8FF] hover:text-[#35D5FF] cursor-pointer"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close resume"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#35D5FF]/20 text-[#A8B8D0] hover:text-white cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+      {/* Top Control Bar */}
+      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-6 py-3.5 print:hidden">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            Curriculum Vitae
+          </span>
+          <span className="text-xs text-[var(--text-muted)]">·</span>
+          <span className="text-xs font-mono-label font-semibold text-[var(--accent-coral-text)]">
+            {PERSONAL_INFO.name}
+          </span>
         </div>
 
-        {/* Printable Document Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 font-sans print:p-0">
-          <div className="max-w-3xl mx-auto space-y-6">
-            {/* Header */}
-            <div className="border-b border-[#35D5FF]/15 pb-5">
-              <h1 id="resume-title" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-display uppercase">
-                {PERSONAL_INFO.name}
-              </h1>
-              <p className="mt-1 text-sm font-semibold text-[#35D5FF]">
-                {PERSONAL_INFO.titles.join(' | ')}
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#A8B8D0]">
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-[#00A8FF]" />
-                  {PERSONAL_INFO.location}
-                </span>
-                <span>·</span>
-                <span className="flex items-center gap-1">
-                  <Phone className="h-3 w-3 text-[#00A8FF]" />
-                  {PERSONAL_INFO.phone}
-                </span>
-                <span>·</span>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="flex items-center gap-1 hover:underline text-[#F4F8FF]"
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+          >
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Print / Save PDF</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close resume"
+            autoFocus
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {/* Printable Document Body */}
+      <div className="flex-1 overflow-y-auto p-6 sm:p-10 print:p-0">
+        <div className="mx-auto max-w-3xl space-y-6">
+          {/* Header */}
+          <div className="border-b border-[var(--border-subtle)] pb-5">
+            <h1
+              id="resume-title"
+              className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+            >
+              {PERSONAL_INFO.name}
+            </h1>
+            <p className="mt-1 text-sm font-bold text-[var(--accent-coral-text)]">
+              {PERSONAL_INFO.titles.join(' | ')}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-secondary)]">
+              <span className="flex items-center gap-1">
+                <MapPin className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
+                {PERSONAL_INFO.location}
+              </span>
+              <span className="flex items-center gap-1">
+                <Phone className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
+                {PERSONAL_INFO.phone}
+              </span>
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="flex items-center gap-1 text-[var(--text-primary)] hover:underline"
+              >
+                <Mail className="h-3 w-3 text-[var(--accent-coral-text)]" aria-hidden="true" />
+                {PERSONAL_INFO.email}
+              </a>
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--accent-coral-text)] hover:underline"
+              >
+                github.com/{PERSONAL_INFO.githubUser}
+              </a>
+            </div>
+          </div>
+
+          {/* Summary */}
+          <div>
+            <h2 className="text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
+              Summary
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+              {PERSONAL_INFO.summary}
+            </p>
+          </div>
+
+          {/* Experience */}
+          <div>
+            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
+              Experience
+            </h2>
+            <div className="space-y-4">
+              {EXPERIENCE_DATA.map((exp, idx) => (
+                <div key={idx} className="border-l-2 border-[var(--accent-coral)] pl-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">{exp.role}</h3>
+                    <span className="text-xs font-mono-label text-[var(--text-muted)]">
+                      {exp.duration}
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold text-[var(--accent-coral-text)]">
+                    {exp.company} {exp.location ? `· ${exp.location}` : ''}
+                  </div>
+                  <ul className="mt-2 space-y-1 text-xs text-[var(--text-secondary)]">
+                    {exp.achievements.map((r, rIdx) => (
+                      <li key={rIdx} className="flex items-start gap-1.5">
+                        <span className="mt-1 shrink-0 text-[var(--accent-coral-text)]">•</span>
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Selected Projects */}
+          <div>
+            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
+              Selected Projects
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {PROJECTS.map((proj) => (
+                <div
+                  key={proj.id}
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3"
                 >
-                  <Mail className="h-3 w-3 text-[#00A8FF]" />
-                  {PERSONAL_INFO.email}
-                </a>
-                <span>·</span>
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline text-[#35D5FF]"
+                  <h3 className="text-xs font-bold text-[var(--text-primary)]">{proj.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-[var(--text-secondary)]">
+                    {proj.description}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {proj.technologies.slice(0, 4).map((tech, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[9px] font-mono-label text-[var(--text-secondary)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Technical Skills */}
+          <div>
+            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
+              Technical Skills
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {SKILL_CATEGORIES.map((cat) => (
+                <div
+                  key={cat.id}
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3"
                 >
-                  github.com/{PERSONAL_INFO.githubUser}
-                </a>
-              </div>
-            </div>
-
-            {/* Summary */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#35D5FF]">
-                Summary
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#A8B8D0]">
-                {PERSONAL_INFO.summary}
-              </p>
-            </div>
-
-            {/* Experience */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#35D5FF] mb-3">
-                Experience
-              </h2>
-              <div className="space-y-4">
-                {EXPERIENCE_DATA.map((exp, idx) => (
-                  <div key={idx} className="border-l-2 border-[#00A8FF]/30 pl-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                      <h3 className="text-sm font-bold text-white">{exp.role}</h3>
-                      <span className="text-xs font-mono text-[#A8B8D0]">{exp.duration}</span>
-                    </div>
-                    <div className="text-xs font-semibold text-[#35D5FF]">
-                      {exp.company} {exp.location ? `· ${exp.location}` : ''}
-                    </div>
-                    <ul className="mt-2 space-y-1 text-xs text-[#A8B8D0]">
-                      {exp.achievements.map((r, rIdx) => (
-                        <li key={rIdx} className="flex items-start gap-1.5">
-                          <span className="text-[#35D5FF] mt-1 shrink-0">•</span>
-                          <span>{r}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">{cat.title}</div>
+                  <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                    {cat.skills.map((s) => s.name).join(', ')}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
+          </div>
 
-            {/* Projects */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#35D5FF] mb-3">
-                Selected Projects
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {PROJECTS.map((proj) => (
-                  <div key={proj.id} className="rounded-xl border border-[#35D5FF]/10 bg-[#07152B]/60 p-3">
-                    <h3 className="text-xs font-bold text-white">{proj.title}</h3>
-                    <p className="mt-1 text-[11px] text-[#A8B8D0] line-clamp-2">
-                      {proj.description}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {proj.technologies.slice(0, 4).map((tech, tIdx) => (
-                        <span key={tIdx} className="rounded bg-black/40 px-1.5 py-0.5 text-[9px] font-mono text-[#35D5FF]">
-                          {tech}
-                        </span>
-                      ))}
+          {/* Education */}
+          <div>
+            <h2 className="mb-3 text-xs font-mono-label font-bold uppercase tracking-wider text-[var(--accent-coral-text)]">
+              Education
+            </h2>
+            <div className="space-y-3">
+              {EDUCATION_DATA.map((edu, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">{edu.degree}</div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">
+                      {edu.institution} {edu.grade ? `(${edu.grade})` : ''}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Technical Skills */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#35D5FF] mb-3">
-                Technical Skills
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {SKILL_CATEGORIES.map((cat, idx) => (
-                  <div key={idx} className="rounded-xl border border-[#35D5FF]/10 bg-[#07152B]/40 p-3">
-                    <div className="text-xs font-bold text-white">{cat.title}</div>
-                    <div className="mt-1 text-[11px] text-[#A8B8D0]">
-                      {cat.skills.map((s) => s.name).join(', ')}
-                    </div>
+                  <div className="mt-0.5 text-xs font-mono-label text-[var(--accent-coral-text)] sm:mt-0">
+                    {edu.period}
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Education */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#35D5FF] mb-3">
-                Education
-              </h2>
-              <div className="space-y-3">
-                {EDUCATION_DATA.map((edu, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
-                    <div>
-                      <div className="text-xs font-bold text-white">{edu.degree}</div>
-                      <div className="text-[11px] text-[#A8B8D0]">
-                        {edu.institution} {edu.grade ? `(${edu.grade})` : ''}
-                      </div>
-                    </div>
-                    <div className="text-xs font-mono text-[#35D5FF] mt-0.5 sm:mt-0">
-                      {edu.period}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

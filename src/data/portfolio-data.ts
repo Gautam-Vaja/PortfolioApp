@@ -26,6 +26,87 @@ export const PERSONAL_INFO = {
   philosophy: 'Clean architecture, modular UI components, robust offline-first persistence, and seamless API performance.',
 };
 
+export interface HeroMetric {
+  value: string;
+  suffix?: string;
+  label: string;
+  accentColor: string;
+}
+
+export const HERO_METRICS: HeroMetric[] = [
+  {
+    value: '6',
+    suffix: '+',
+    label: 'Cross-platform Flutter & mobile apps built end-to-end',
+    accentColor: '#ea4e2c',
+  },
+  {
+    value: '1',
+    label: 'Live production GPS tracking app shipped (PilonMagic)',
+    accentColor: '#0284c7',
+  },
+  {
+    value: '8.33',
+    label: 'BCA CGPA (First Class with Distinction, BKNMU)',
+    accentColor: '#7c3aed',
+  },
+  {
+    value: '3',
+    suffix: ' mo',
+    label: 'Flutter internship at Derived Web Technologies',
+    accentColor: '#059669',
+  },
+  {
+    value: '2',
+    label: 'Languages localized in production (English & French)',
+    accentColor: '#d97706',
+  },
+];
+
+export interface HighlightItem {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  washClass: string;
+  iconBg: string;
+  iconColor: string;
+}
+
+export const HIGHLIGHTS_DATA: HighlightItem[] = [
+  {
+    eyebrow: 'Academic Excellence',
+    title: '8.33 / 10 BCA CGPA',
+    subtitle: 'Graduated First Class with Distinction (BKNMU, 2023–2026) & pursuing MCA at GTU.',
+    washClass: 'wash-coral',
+    iconBg: 'rgba(234, 78, 44, 0.14)',
+    iconColor: '#ea4e2c',
+  },
+  {
+    eyebrow: 'Production Delivery',
+    title: 'PilonMagic GPS App',
+    subtitle: 'Shipped REST APIs, QR/VIN lookup, PDF ownership exports & EN/FR i18n at Derived Web.',
+    washClass: 'wash-amber',
+    iconBg: 'rgba(217, 119, 6, 0.14)',
+    iconColor: '#d97706',
+  },
+  {
+    eyebrow: 'Generative AI + Offline',
+    title: 'Gemini AI + SQLite Chat',
+    subtitle: 'Built streaming Gemini conversational workflows backed by zero-latency SQLite caching.',
+    washClass: 'wash-violet',
+    iconBg: 'rgba(124, 58, 237, 0.14)',
+    iconColor: '#7c3aed',
+  },
+  {
+    eyebrow: 'Cross-Platform QA',
+    title: 'Android & iOS Simulator',
+    subtitle: 'Tested Flutter layouts and Cupertino UI parity via Xcode iOS Simulator & Android Studio.',
+    washClass: 'wash-blue',
+    iconBg: 'rgba(2, 132, 199, 0.14)',
+    iconColor: '#0284c7',
+  },
+];
+
 export const PROJECTS: Project[] = [
   {
     id: 'pilonmagic',
